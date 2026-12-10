@@ -16,6 +16,10 @@ All of it is read without interrupting anyone.
 | Machine | Is the host healthy? | The machine itself (CLI, Dashboard); not written to Firebase |
 | Outcome | Is the team delivering? | `metrics`, `costLedger`, each actor's ledger and `stats` |
 
+## Contributors
+Admins and project owners see who is on each project, what they are working on and their last check-in
+([[contributors-view]]).
+
 ## Agent status
 The agent's machine watches it every few seconds and publishes only phase changes
 (planning → editing → testing → committing → done/failed) ([[adr-019-local-heartbeat-remote-lease]]). A stall is

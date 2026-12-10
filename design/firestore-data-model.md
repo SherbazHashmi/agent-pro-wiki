@@ -85,6 +85,10 @@ Sub-collections:
 `nodeId`, `hostId`, `epoch` (int), `leaseUntil`, `startedAt`, `lastWriteAt`. One document per agent: its
 identity lease and the lease on its claim together ([[adr-019-local-heartbeat-remote-lease]]).
 
+### `presence/{actorId}` (functions-only; admins and the actor read)
+`lastCheckInAt`, `lastContributionAt`, `workingOn` (list of `{project, ticket, phase, since}`), `hostId`.
+Feeds the admin [[contributors-view]].
+
 ### `hosts/{hostId}` (functions-only; host's operators read)
 A machine that hosts agents: `operators` (actorIds of humans who run it), `os`, `limits` (published summary of
 host limits), `status` (`active`/`withdrawn`), `agents` (actorIds currently hosted), `createdAt`.
@@ -160,7 +164,8 @@ Updated in the same transaction (counters), so dashboards read one document inst
 | `createdAt`, `createdBy` | | |
 
 ### `projects/{p}/members/{actorId}` (functions-only; members read)
-`role`, `grade`, `persistent` (bool), `kind`, `addedBy`, `addedAt`, `notify` (prefs, humans), `status`.
+`role`, `grade`, `persistent` (bool), `kind`, `addedBy`, `addedAt`, `notify` (prefs, humans), `status`,
+`lastCheckInAt`, `lastContributionAt`, `workingOn` (`{ticket, phase, since}` or null).
 
 ### `projects/{p}/phases/{phaseId}` — roadmap
 `order`, `name` (e.g. "Reliable execution"), `goal`, `status`, `epics` (ticket refs), `targetDate`. Feeds the
@@ -236,6 +241,7 @@ Firestore transactions allow up to 500 writes; fan-out to large watcher lists is
 | `board.handOver` | Claim holder, supervisor, scrum master, humans | Tag (sets `waitingOn`) or reassign; revokes the old claim |
 | `board.chase` | Scrum master (scheduled) | Nudges; after `maxChases` hands over |
 | `board.createTicket`, `board.setRank`, `board.block` | Members by role | |
+| `board.checkIn` | Agents while working (every 10 min), web app for humans | Updates `presence` and the member document |
 | `board.endRun` | Agents | Writes the run, cost and ledger entries |
 | `project.*`, `auth.*` | Owners, admins, agents enrolling | See [[authentication]] |
 
