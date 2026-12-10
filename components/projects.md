@@ -7,15 +7,16 @@ status: proposed
 
 # Projects — separate entities
 
-**Responsibility:** isolate each product so it has its own board, wiki, team, repositories, budget and
-roadmap, while actors and blueprints can be shared across projects.
+**Responsibility:** every product is a fresh, self-contained project: its own **board, wiki, code base and
+contributors**, plus budget and roadmap. Nothing is shared between projects except the hosting hub and
+blueprints copied in at creation ([[adr-011-project-is-the-unit]]).
 
 ## A project owns
 | Part | Notes |
 | --- | --- |
-| Board | Its own tickets, columns/owners, queues, ticket keys (e.g. `AP-12`, `WEB-3`) |
+| Board | Fresh board: own state and event log, numbering from 1 (`WEB-1`), columns/owners, queues, persistent actors |
 | Wiki repo | `<project>-wiki`, minted at creation: specs, ADRs, docs ([[adr-009-project-wiki-and-code-repos]]) |
-| Team | Membership with a role and grade **per project**; one actor can be in many projects |
+| Contributors | Fresh membership: each actor is enrolled into the project with a project-scoped identity, role and grade; the same machine or person can contribute to several projects as separate members |
 | Code repo | `<project>`, minted at creation; agents branch and open PRs, humans merge |
 | Budget | Token and human-hour caps; cost per accepted outcome reported per project |
 | Roadmap | Phases and epics (AB-69) |
@@ -32,7 +33,7 @@ repo from the blueprint's templates, creates the board partition, default column
 (scrum master, notifier) and starter tickets.
 
 ## Hub fit
-One hub serves many projects ([[network-topology]]); projects are partitions of the hub's state, not separate
-servers. A project may later move to its own hub.
+One hub can host many project boards ([[network-topology]]), but each board is logically its own store and can
+move to its own hub.
 
 Today: the board is single-project (keys `AB-n`). Related: [[pm-board]] · [[wiki]] · [[actors]]

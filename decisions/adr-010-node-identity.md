@@ -12,7 +12,7 @@ identity ("bob"), keep it across restarts, and be accepted to claim and change t
 both act as bob. A name header (today) or a copied token cannot guarantee that.
 
 ## Terms
-- **Member:** the logical actor on a project (bob, role build, grade silver). Owns claims, comments, grade history.
+- **Member:** the logical actor on one project (bob, role build, grade silver); members are project-scoped ([[adr-011-project-is-the-unit]]). Owns claims, comments, grade history.
 - **Node:** one running worker on one machine, with its own key pair. A member is *bound* to one node at a time.
 - **Session:** a node's live, leased right to act as a member, with an **epoch** number.
 

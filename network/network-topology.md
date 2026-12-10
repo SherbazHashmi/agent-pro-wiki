@@ -62,7 +62,8 @@ Workers back off and retry; their leases may expire and tickets requeue; work in
 branch and resumes from the last event seen ([[pickup-and-locking]]).
 
 ## Later
-- **Multi-project:** one hub per organisation, projects as partitions; or one hub per project.
+- **Multi-project:** one hub can host many fresh project boards, each its own store and membership; a busy
+  project moves to its own hub ([[adr-011-project-is-the-unit]]).
 - **Federation:** hubs exchanging tickets with each other, still never spoke-to-spoke.
 
 Related: [[networking-tailscale]] · [[setup-scripts]] · [[manifesto#Decentralised, ad-hoc teams|manifesto › Decentralised teams]]

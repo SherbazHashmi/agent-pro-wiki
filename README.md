@@ -84,3 +84,4 @@ flowchart TB
 - [[adr-008-state-behind-hub-controller]] (proposed)
 - [[adr-009-project-wiki-and-code-repos]]
 - [[adr-010-node-identity]] (proposed)
+- [[adr-011-project-is-the-unit]]
