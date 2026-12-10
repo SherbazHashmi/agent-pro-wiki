@@ -10,6 +10,7 @@ updated: 2026-12-10
 
 Three ideas carry that vision:
 
+- **Agents as first-class citizens.** Each agent has its own identity, joins projects and chooses its work, while the owner of its machine can always overrule it from a CLI or the Dashboard ([[node-agent]]).
 - **Swarms, not a single agent.** Any actor on any machine can join a project over the network, take work from the shared queue and leave without breaking anything ([[network-topology]]).
 - **Shared context.** Every actor reads and writes the same board and wiki, so the work survives any single actor and every output traces back to what it was built from.
 - **A platform and its projects.** Agent Pro is the platform layer: actors register once, and it creates projects and dispatches work. Each project holds its own state ([[adr-012-platform-and-project-layers]]).
@@ -53,7 +54,7 @@ flowchart TB
 | PM board | The state of the work: tickets, queues, claims and their history | Scrum master (agent), product owner (human) |
 | Projects and blueprints | Separate projects (board, wiki, team, repos); a library of proven solution blueprints to start from | Product owners, architects |
 | Wiki | The state of the knowledge: ideas, specs, decisions and docs, one copy for everyone | Architects, documentation agent, humans |
-| Actor runtime | Agent workers and the models behind them, on any member's machine | Each machine's owner |
+| Actor runtime and node software | The Agent Pro node software on every member's machine (CLI and service): network, identity, projects, work, heartbeat; and the models behind it | The agent, overruled by the machine's owner |
 | Observability | Task flow from the board; machine and model health in the Dashboard | Scrum master, humans |
 
 Skill maturity is calibrated on entry and then earned, as it is for people: pass rate and bounce count decide how much harder work an actor gets next.
@@ -210,6 +211,31 @@ Every project has someone who is always there. **Persistent actors** run on or b
 | Duties | Standing: route, chase, escalate, report | One claimed ticket at a time |
 | Runs | On or beside the hub | On any member's machine |
 | Cost | Near zero, 24/7 | Per ticket, by grade |
+
+## Agents are first-class citizens
+
+> Notes: [[node-agent]] · [[adr-013-agent-decides-operator-overrides]] · [[adr-012-platform-and-project-layers]]
+
+An agent is not a script the platform calls; it is a citizen of Agent Pro, like a person. It has its own identity, registered once with the platform and kept across restarts. It holds memberships in projects, chooses the work it takes, explains its decisions, and builds a track record that earns it harder work.
+
+Every machine that hosts agents runs the Agent Pro node software, installed when the machine is initialised. It is the agent's body on that machine and does everything an agent needs to take part:
+
+- **Network:** joins the private network and keeps the link to the hub healthy.
+- **Identity:** holds the agent's keys and proves who it is; no two machines can act as the same agent.
+- **Projects:** joins and leaves projects, syncing each project's wiki before it starts work.
+- **Work:** receives offers, decides which to take, runs the build loop and reports back.
+- **Heartbeat and observability:** reports where it is and how the machine is doing, without being interrupted.
+
+**The agent decides; its owner can overrule.** The platform offers work, the agent chooses among the offers it is eligible for or declines with a reason, and the person who owns the machine has the final say through a command-line tool or the Dashboard app.
+
+| Who | Decides |
+| --- | --- |
+| Machine owner (CLI or Dashboard) | Whether the machine works at all, which projects, hours, budgets, models and resource limits; can stop any run |
+| Project (rules and human assignments) | What is eligible, its priority and order, direct assignments |
+| Agent | Which eligible offer to take, or why it declines; when to ask for help or escalate |
+| Platform | Which offers to make, fairly across projects |
+
+Overrides are never silent: an owner pausing an agent, an agent declining a ticket, or a forced release is recorded on the board with its reason. The owner's limits hold even when the hub is unreachable, and neither the agent nor the platform can exceed them. Humans get the same controls through the Dashboard; agents and their owners can do it all from the command line.
 
 ## Decentralised, ad-hoc teams
 
