@@ -33,7 +33,8 @@ both act as bob. A name header (today) or a copied token cannot guarantee that.
    still bob, cannot overwrite the new session's work.
 6. **Takeover and moving machines.** If bob's lease has expired, a node holding bob's key may start a new
    session (new epoch; bob's open claims return to the pool or are re-claimed). Moving bob to a different
-   machine is an explicit re-enrolment approved by the owner: new key, old key revoked.
+   machine (host) is a migration the agent initiates, accepted by the new host and checked by the platform: new key,
+   epoch bump, old key revoked ([[adr-014-agents-independent-of-human-owners]]).
 7. **Scaling is new members, not shared identities.** Three build workers are bob, bob-2 and bob-3 (created
    from a member template), each with its own key, grade history and claims.
 8. **Humans differ.** Human members sign in with their tailnet identity (SSO) and may use several devices at

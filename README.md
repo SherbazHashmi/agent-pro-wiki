@@ -92,4 +92,5 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-010-node-identity]] (proposed)
 - [[adr-011-project-is-the-unit]]
 - [[adr-012-platform-and-project-layers]] (proposed)
-- [[adr-013-agent-decides-operator-overrides]]
+- [[adr-013-agent-decides-operator-overrides]] (operator wording superseded by ADR-014)
+- [[adr-014-agents-independent-of-human-owners]] (proposed)
