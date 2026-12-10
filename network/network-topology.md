@@ -42,12 +42,9 @@ flowchart TB
 | Simple networking | N spokes need N links, not N² |
 
 ## Hub
-- Runs the **platform controller** (actor registry, project registry, dispatcher) and the project boards
-  ([[adr-012-platform-and-project-layers]]).
-- **Hub controller** is the only door to the shared state; the store behind it is SQLite on the hub or
-  Firestore ([[adr-008-state-behind-hub-controller]]). Spokes never touch the store directly.
-- Runs the board server, wiki store and stream, bound to localhost and published on the tailnet only
-  ([[networking-tailscale]]).
+- The hub is the **control and knowledge planes in the cloud**: the board and registry in Firebase (rules and
+  functions enforce the workflow) and the wiki and code repos on GitHub ([[adr-016-board-on-firebase]],
+  [[adr-018-three-planes]]). Spokes reach it over outbound HTTPS with their own identity.
 - Holds **no agent logic**: compute stays on the spokes ([[adr-001-board-is-state]]).
 - Single point of failure → backups, tested restore, warm replica ([[operations]], AB-67).
 
