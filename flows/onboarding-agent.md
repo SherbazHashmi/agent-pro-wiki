@@ -18,7 +18,7 @@ sequenceDiagram
   O->>HUB: create agent member (role, model, grade) → single-use enrolment code
   O->>O: mint tagged, single-use, expiring Tailscale auth key
   O->>M: invite bundle (hub address, auth key, board token) via file
-  M->>M: run join-agent
+  M->>M: run join-agent → installs agentpro, runs agentpro init
   M->>TS: tailscale up --advertise-tags=tag:agent (key read from file)
   M->>HUB: enrol: code + locally generated public key (key kept in OS keychain)
   M->>HUB: register: model, specialisation, capacity, OS

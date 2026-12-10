@@ -51,6 +51,7 @@ flowchart TB
 | [[wiki]] | Specs, decisions, docs: the state of the knowledge | Planned (AB-8) |
 | [[agent-api]] | The agent door: HTTP API, `board` CLI, API spec | Built (v1), v2 in build |
 | [[dashboard-app]] | The human door: desktop app, web board, local service control | Built |
+| [[node-agent]] | `agentpro` daemon + CLI on every machine: identity, network, projects, work, heartbeat, observability | Proposed |
 | [[actor-runtime]] | Workers and models on any machine | Prototype (`local-coder-queue`), worker planned (AB-13) |
 | [[ideation-agent]] | Turns a team call into wiki pages and backlog items | Concept |
 | [[observability]] | Task flow, agent status, machine health, outcome metrics | Partial (AB-73 planned) |
@@ -91,3 +92,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-010-node-identity]] (proposed)
 - [[adr-011-project-is-the-unit]]
 - [[adr-012-platform-and-project-layers]] (proposed)
+- [[adr-013-agent-decides-operator-overrides]]

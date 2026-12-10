@@ -66,5 +66,6 @@ flowchart TB
 - The hub runs the platform controller plus the project boards ([[network-topology]]).
 - New components: actor registry, project registry/initialiser, dispatcher.
 
-Open: fair-share policy between projects (weights vs strict priority), and whether a node may hold claims in
+Decided: the dispatcher offers, the agent chooses, the machine operator overrules ([[adr-013-agent-decides-operator-overrides]]).
+Open: whether a node may hold claims in
 two projects at once (capacity > 1).

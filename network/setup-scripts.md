@@ -34,6 +34,7 @@ Input: an invite (hub address, member name). No secrets: the person signs in to 
 Ready when: board visible, comment posted, test notification received ([[onboarding-human]]).
 
 ## join-agent
+Installs the `agentpro` node software ([[node-agent]]); the script is a thin bootstrap for `agentpro init`.
 Input: an invite bundle file (`--invite FILE`, or stdin), mode 0600, containing hub address, a single-use
 tagged Tailscale auth key, the member name, role and a single-use enrolment code.
 1. Install Tailscale if missing; `tailscale up --auth-key=file:<tmp> --advertise-tags=tag:agent --hostname agent-<member>`;
