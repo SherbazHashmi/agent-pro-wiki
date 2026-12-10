@@ -22,6 +22,11 @@ blueprints copied in at creation ([[adr-011-project-is-the-unit]]).
 | Roadmap | Phases and epics (AB-69) |
 | Blueprints used | Which [[solution-blueprints]] (and versions) it was started from |
 
+## Data
+Modelled in Firestore under `projects/{p}`: project document (repos, blueprint, workflow, policy, budget,
+weight), members, roadmap phases, tickets with comments, plans and runs, events, decisions index, cost ledger
+and metrics ([[firestore-data-model]]).
+
 ## Isolation rules
 - A board token is scoped to one project and one role; claims, queues and events never cross projects.
 - Context given to an agent comes only from its project's wiki plus explicitly shared pages.

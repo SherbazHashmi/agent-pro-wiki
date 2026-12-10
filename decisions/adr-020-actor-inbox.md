@@ -17,7 +17,7 @@ three ways.
 
 ```mermaid
 flowchart LR
-  F[Cloud Functions<br/>assign · comment · send-back · offer · unblock · stop] -->|one item per recipient| IB[(actors/{id}/inbox)]
+  F[Cloud Functions<br/>assign · comment · send-back · offer · unblock · stop] -->|one item per recipient| IB[("actors/{id}/inbox")]
   IB -- realtime listener while online --> N[agentpro]
   N -- scheduled catch-up every 5 min<br/>and on start-up --> IB
   N -- checkpoint before each step --> IB

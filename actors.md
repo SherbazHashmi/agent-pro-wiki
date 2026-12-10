@@ -41,6 +41,8 @@ standing duties. → [[adr-007-persistent-and-ad-hoc-actors]]
 
 - **Calibrated on entry** (experience, a calibration task, or a known model's record), then **earned**:
   pass rate, bounces and reviewer verdicts move the grade.
+- **The agent ledger** records every run, outcome, review, decline, escalation, grade change and host move
+  for each actor, with roll-ups for pass rate, bounces and cost per accepted outcome ([[firestore-data-model]]).
 - **Cost is on the ticket:** human hours + agent tokens, so cost per accepted feature is visible.
 - Routing: cheapest grade that has passed similar work; move up only on signal
   ([[build-loop#Escalation pathing|escalation pathing]]).

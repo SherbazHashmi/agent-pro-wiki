@@ -87,6 +87,7 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 
 ## Design documents
 - [[authentication]] — human SSO (React web) and agent keys (CLI) for the Firebase board
+- [[firestore-data-model]] — registry, agent ledger, project model, board in Firestore
 
 ## Operations
 - [[operations]] — backups, DR, merge queue, feature acceptance, release, roadmap

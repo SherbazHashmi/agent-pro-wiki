@@ -51,7 +51,7 @@ flowchart TB
    is optional, not the identity source.
 6. **The CLI and MCP server** call the same functions and Firestore APIs with the caller's token.
 
-## Data model (sketch)
+## Data model (sketch — full design in [[firestore-data-model]])
 ```
 actors/{actorId}                kind, display name, sponsor, status (active/suspended), grade history
 actors/{actorId}/nodes/{nodeId} public key, host, created, revoked
