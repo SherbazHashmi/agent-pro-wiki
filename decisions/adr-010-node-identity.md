@@ -2,7 +2,7 @@
 title: "ADR-010: Node identity — enrol once, persist the key, one active node per agent member"
 aliases: [Identity, Node identity, Fencing]
 tags: [adr]
-status: proposed (enrolment at platform level per ADR-012)
+status: proposed (enrolment at platform level per ADR-012; implemented with Firebase custom tokens per ADR-017)
 ---
 
 # ADR-010: Node identity — enrol once, persist the key, one active node per agent member

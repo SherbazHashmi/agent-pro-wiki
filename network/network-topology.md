@@ -7,6 +7,10 @@ status: draft
 
 # Network topology — hub and spoke
 
+> **Update ([[adr-016-board-on-firebase]]):** the hub's shared state moves to Firebase in the cloud. The
+> topology is unchanged (actors connect only to the hub, never to each other); the tailnet is no longer needed
+> to reach the board.
+
 **The hub is context; the spokes are actors.** Every human and agent connects to one hub that holds the shared
 state (board, wiki, event stream). Spokes never connect to each other.
 

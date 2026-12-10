@@ -14,8 +14,8 @@ Each capability lists its design and build tasks with their tickets. **New** = f
 | Capability | Tasks | Tickets |
 | --- | --- | --- |
 | **Network** | Hub on the tailnet (tag, serve, host allowlist, policy file) · agent nodes join with tagged keys · guest tunnel | AB-76, AB-58, AB-53 |
-| **Identity** | Enrolment codes, node keys, sessions, one active node per agent, epoch fencing · invites | AB-57, **AB-88 (new)** |
-| **Persistent state** | StateStore + hub controller · claim lock, leases, stream · durability, idempotency, replay · backups/DR | AB-79, AB-72, AB-12, AB-11, AB-56, AB-67 |
+| **Identity** | Unified identity on Firebase Auth: human SSO, agent custom tokens (ADR-017) · Enrolment codes, node keys, sessions, one active node per agent, epoch fencing · invites | AB-57, **AB-88 (new)** |
+| **Persistent state** | Board on Firebase: Firestore model, security rules, functions for transitions, migration (ADR-016) · StateStore + hub controller (superseded) · claim lock, leases, stream · durability, idempotency, replay · backups/DR | AB-79, AB-72, AB-12, AB-11, AB-56, AB-67 |
 | **Platform layer** | Registry, project initialiser, dispatcher · projects as units · persistent actors | AB-80, AB-74, AB-78 |
 | **Compute** | Node software per OS · worker loop and local-model lock · model providers and cost metering · budgets | AB-81/82/83, AB-13, **AB-87 (new)**, AB-15 |
 | **Onboarding** | join-human · join-agent (in node software) · calibration ticket | AB-77, AB-81/82/83 |
@@ -65,6 +65,7 @@ Each capability lists its design and build tasks with their tickets. **New** = f
 | End-to-end swarm test: hub + nodes on macOS/Linux/Windows, two projects, failures injected (kill node, partition, duplicate identity) | **AB-91 (new)** |
 
 ## Build order (critical path)
+0. **Board on Firebase with unified identity (AB-92):** data model and rules → transition functions → human SSO and agent sessions → web board on Hosting → migrate and retire the Python server. Replaces the hub-controller items in steps 2–3 below.
 1. **Finish the core on one machine:** AB-5 → AB-72 claim lock → AB-12 leases → AB-11 stream → AB-73 status.
 2. **One hub, reachable safely:** AB-76 hub on tailnet → AB-57 identity → AB-88 invites.
 3. **Platform layer:** AB-79 StateStore → AB-80 registry/dispatcher → AB-74 projects (+ AB-86 repo access).

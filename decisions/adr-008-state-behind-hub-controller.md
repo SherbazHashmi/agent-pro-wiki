@@ -2,8 +2,11 @@
 title: "ADR-008: Shared state only through the hub controller; pluggable store (SQLite or Firebase)"
 aliases: [Hub controller, State store, Firebase]
 tags: [adr]
-status: proposed
+status: superseded by ADR-016
 ---
+
+> **Superseded** by [[adr-016-board-on-firebase]]: the board moves to Firestore, clients access it directly with
+> their own identity, and invariants move into security rules and Cloud Functions.
 
 # ADR-008: Shared state only through the hub controller; pluggable store
 
