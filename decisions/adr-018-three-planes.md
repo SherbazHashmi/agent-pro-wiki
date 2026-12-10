@@ -45,7 +45,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | **Knowledge** | Task state (board), wiki, code, blueprints | Firestore; GitHub repos | The shared context. Everything durable lives here. [[adr-015-persistent-stores]] |
 | **Control** | Identity, registry and memberships, workflow rules (claims, leases, fencing, reasons), dispatch, budgets, governance, persistent actors, observability and audit | Firebase Auth, security rules, Cloud Functions, GitHub App | Decides who may act and what happens next; holds no work itself. [[adr-016-board-on-firebase]], [[adr-017-unified-identity]], [[authentication]] |
-| **Compute** | Nodes running agents and models; workspaces; host limits | `agentpro` node software; local and hosted models | Disposable and replaceable; owns nothing durable. [[node-agent]] |
+| **Compute** | Nodes running the `agentpro` software, which does three jobs: work with the board, use and contribute to the wiki, build code; plus models and host limits | `agentpro` node software; local and hosted models | Disposable and replaceable; owns nothing durable. [[node-agent]] |
 
 **Why a separate control plane.** Knowledge is *data*; the rules that keep many independent actors from
 colliding (one claim per ticket, one machine per identity, every move with a reason, budgets, who may join)
