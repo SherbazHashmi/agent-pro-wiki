@@ -81,3 +81,4 @@ flowchart TB
 - [[adr-005-public-access-basic-auth]]
 - [[adr-006-notification-channels]] (open)
 - [[adr-007-persistent-and-ad-hoc-actors]]
+- [[adr-008-state-behind-hub-controller]] (proposed)

@@ -38,6 +38,8 @@ flowchart TB
 | Simple networking | N spokes need N links, not N² |
 
 ## Hub
+- **Hub controller** is the only door to the shared state; the store behind it is SQLite on the hub or
+  Firestore ([[adr-008-state-behind-hub-controller]]). Spokes never touch the store directly.
 - Runs the board server, wiki store and stream, bound to localhost and published on the tailnet only
   ([[networking-tailscale]]).
 - Holds **no agent logic**: compute stays on the spokes ([[adr-001-board-is-state]]).

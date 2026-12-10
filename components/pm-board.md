@@ -15,6 +15,9 @@ status: built (v1 live), v2 in build (AB-5)
 - Event stream (SSE) for workers and the UI ([[SPEC#Architecture — decentralised, event-driven agents|SPEC › Architecture]]).
 
 ## Data
+Only reachable through the hub controller (the board server); storage is pluggable, SQLite today, Firestore
+proposed ([[adr-008-state-behind-hub-controller]]).
+
 SQLite (`db.py`): tickets, comments, events, members, workflow owners
 ([[SPEC#Data model (db.py)|SPEC › Data model]]). Events are append-only and are the audit trail.
 
