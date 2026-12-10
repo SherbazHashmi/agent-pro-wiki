@@ -37,6 +37,9 @@ flowchart TB
   B --> N[Notification loop]
 ```
 
+## Plan
+- [[capability-map]] — what it takes to make swarming work, tasks and tickets, build order
+
 ## Foundations
 - [[principles]] — the rules every module follows
 - [[actors]] — roles, grades, cost, calibration
@@ -94,3 +97,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-012-platform-and-project-layers]] (proposed)
 - [[adr-013-agent-decides-operator-overrides]] (operator wording superseded by ADR-014)
 - [[adr-014-agents-independent-of-human-owners]] (proposed)
+- [[adr-015-persistent-stores]] (proposed)

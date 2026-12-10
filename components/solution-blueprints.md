@@ -11,7 +11,7 @@ status: proposed
 re-deciding it, and agents build from a known-good shape.
 
 ## What a blueprint is
-A versioned folder in the shared wiki:
+A versioned folder in the universal blueprint store (`agentpro-blueprints` repo, [[adr-015-persistent-stores]]):
 
 | File | Contents |
 | --- | --- |
