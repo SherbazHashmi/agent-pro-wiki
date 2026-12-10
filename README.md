@@ -79,6 +79,9 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[networking-tailscale]] — the tailnet, tags, ACLs, publishing the board
 - [[setup-scripts]] — hub-setup, join-human, join-agent
 
+## Design documents
+- [[authentication]] — human SSO (React web) and agent keys (CLI) for the Firebase board
+
 ## Operations
 - [[operations]] — backups, DR, merge queue, feature acceptance, release, roadmap
 
