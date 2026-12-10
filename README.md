@@ -1,0 +1,73 @@
+---
+title: Architecture — index
+aliases: [Architecture, Index, MOC]
+tags: [architecture, moc]
+status: draft
+updated: 2026-12-10
+---
+
+# Agentic development model — architecture
+
+Modular design for the platform described in the [[manifesto]]: humans and agents (actors) build software
+together on shared state, through a lifecycle, with intelligence allocated by cost and risk.
+Each module below is one note. The implementation contract lives in [[SPEC]]
+([SPEC.md](../../config/board/SPEC.md)); these notes explain *why* and *how the parts fit*, and link to the
+exact SPEC section for *what*.
+
+> **Obsidian:** open the **repository root** as the vault so `[[SPEC]]` resolves to `config/board/SPEC.md`.
+> On GitHub, every note also carries a plain relative link to SPEC.md.
+
+## Map
+
+```mermaid
+flowchart TB
+  A[Actors: human or machine] --> D1[Dashboard app + web]
+  A --> D2[Agent API + CLI]
+  A --> I[Ideation agent]
+  D1 --> B[(PM board: state of the work)]
+  D2 --> B
+  I --> B
+  I --> W[(Wiki: state of the knowledge)]
+  D1 --> W
+  D2 --> W
+  B <--> W
+  B <--> R[Actor runtime: workers + models]
+  B --> O[Observability]
+  R --> O
+  B --> N[Notification loop]
+```
+
+## Foundations
+- [[principles]] — the rules every module follows
+- [[actors]] — roles, grades, cost, calibration
+- [[glossary]]
+
+## Components
+| Module | One line | State |
+| --- | --- | --- |
+| [[pm-board]] | Tickets, queues, claims, events: the state of the work | Built, v2 in build (AB-5) |
+| [[wiki]] | Specs, decisions, docs: the state of the knowledge | Planned (AB-8) |
+| [[agent-api]] | The agent door: HTTP API, `board` CLI, API spec | Built (v1), v2 in build |
+| [[dashboard-app]] | The human door: desktop app, web board, local service control | Built |
+| [[actor-runtime]] | Workers and models on any machine | Prototype (`local-coder-queue`), worker planned (AB-13) |
+| [[ideation-agent]] | Turns a team call into wiki pages and backlog items | Concept |
+| [[observability]] | Task flow, agent status, machine health, outcome metrics | Partial (AB-73 planned) |
+| [[notifications]] | Reaching humans when they are needed | macOS only; channels pending (AB-71) |
+| [[network-access]] | Tunnel for people, overlay for machines, identity | Tunnel built (AB-53) |
+
+## Flows
+- [[sdlc-workflow]] — columns, owners, send-back, escalation-only review
+- [[pickup-and-locking]] — how an agent finds, locks and keeps work
+- [[joining-the-swarm]] — invite, register, install, calibrate, leave
+- [[supervision-and-escalation]] — when gold instructs, re-assigns or does the work
+
+## Operations
+- [[operations]] — backups, DR, merge queue, feature acceptance, release, roadmap
+
+## Decisions
+- [[adr-001-board-is-state]]
+- [[adr-002-board-as-message-bus]]
+- [[adr-003-atomic-claim-lock]]
+- [[adr-004-cost-per-accepted-outcome]]
+- [[adr-005-public-access-basic-auth]]
+- [[adr-006-notification-channels]] (open)

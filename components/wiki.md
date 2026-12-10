@@ -1,0 +1,26 @@
+---
+title: Wiki
+aliases: [Knowledge base]
+tags: [architecture, component]
+status: planned (AB-8)
+---
+
+# Wiki — the state of the knowledge
+
+**Responsibility:** specs, decisions, how-tos and worklogs, versioned in git as Markdown.
+Separate from the [[pm-board]]: the board says *what is happening*, the wiki says *what is true and why*.
+
+## Interfaces
+- Tickets carry a `docs` field linking pages; the board renders them read-only at `/docs/…` (AB-8, AB-43, AB-44).
+- Agents receive the linked sections as context, and record which ones in their run evidence
+  ([[SPEC#Run evidence (AB-63, absorbs AB-45)|SPEC › Run evidence]]).
+- Plans are appended to `docs/worklog/AB-<n>.md` ([[SPEC#Plan before work (applies to every agent)|SPEC › Plan before work]]).
+
+## Writers
+[[ideation-agent]] (from calls), architect (specs), documentation role (after merge), humans.
+
+## Open questions
+- Context versioning across a ticket's life: a spec that changes mid-build (AB-63).
+- Storage: `${WORKSPACE}/docs` for shared pages vs repo docs for code-adjacent specs.
+
+Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]]
