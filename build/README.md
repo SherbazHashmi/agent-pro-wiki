@@ -15,6 +15,7 @@ with only approvals from them.
 
 | Order | Sheet | What it gives us |
 | --- | --- | --- |
+| **first** | [[projects]] · [[project-create]] · [[project-viewer]] | Projects: one command makes board, wiki and code; a page above the board |
 | 1 | [[live-plans]] | See each agent's steps live |
 | 2 | [[scorecard]] | Know how often tickets finish unaided |
 | 3 | [[ticket-branches]] | One branch and PR per ticket; needed before a second machine |

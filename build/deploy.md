@@ -1,22 +1,15 @@
 ---
 title: Deploy
 tags: [architecture, build, decision]
-status: needs a decision
+status: decided
 ---
 
 # Deploy: merge → live
 
-**Open decision for the human:** where do the apps run?
+**Decided 2026-12-11: Firebase** (Hosting + functions), because it covers sign-in and data and
+matches the planned board. Built **after** the foundational board and projects.
 
-| Option | Good for | Cost to start |
-| --- | --- | --- |
-| Static hosting (GitHub Pages, Cloudflare Pages) | Front-end only apps | Free |
-| Firebase Hosting + functions | Apps with sign-in and data; matches the planned board | Free tier |
-| A container host | Anything | Usually paid |
-
-**Recommendation:** Firebase, with one blueprint, since the platform already plans to use it.
-
-## Shape, whichever is chosen
+## Shape
 - Each project repo has `deploy.yml` (GitHub Actions) that runs tests, then deploys on merge to `main`.
 - Secrets live in GitHub's secret store, added by a person.
 - The deployed URL is posted on the ticket.
