@@ -345,7 +345,7 @@ The board, its CLI, the local build agent and a password-protected public tunnel
 | Board, CLI, agent runner, plan-before-work | Running on the host Mac |
 | Local build agent (MLX) with watchdog and rollback | Running; building its own platform |
 | Public board tunnel (ngrok, login) and SSH (Tailscale) | Running |
-| Workflow v2: columns, owners, queues, claims, send-back | In build; 4 of 85 tests failing |
+| Workflow v2: columns, owners, queues, claims, send-back | In build; 1 of 85 tests failing |
 | Event stream, claim leases, per-agent workers | Backlog |
 | Scrum master chat, advanced reviewer with budget caps | Backlog |
 | Knowledge base, multi-machine agents (Linux, Windows), agent tokens | Backlog |
