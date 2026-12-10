@@ -14,12 +14,11 @@ status: accepted
 | **Board** | Its own state, event log, ticket numbering from 1 (`<KEY>-1`), workflow and column owners, persistent actors |
 | **Wiki** | Its own `<project>-wiki` repo ([[adr-009-project-wiki-and-code-repos]]) |
 | **Code base** | Its own `<project>` repo |
-| **Contributors** | Its own members: every human and agent is enrolled into the project with a project-scoped identity, role and grade ([[adr-010-node-identity]]) |
+| **Contributors** | Its own members: platform-registered actors granted a membership with a project role and grade ([[adr-012-platform-and-project-layers]]) |
 
 **What may be shared across projects:** the hub machine that hosts the boards ([[network-topology]]), solution
 blueprints, which are *copied* into a project at creation ([[solution-blueprints]]), and the person or machine
-behind an actor. The same machine can run bob on project A and a separate member on project B; they are
-different identities with separate keys, claims and grades.
+behind an actor. Identity is registered once at the platform; bob's role, grade and claims are separate in each project.
 
 **Grades.** A contributor's grade is calibrated per project. Track records from other projects can inform the
 starting grade (owner's choice) but never carry permissions across.

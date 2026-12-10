@@ -57,7 +57,12 @@ flowchart TB
 | [[notifications]] | Reaching humans when they are needed | macOS only; channels pending (AB-71) |
 | [[network-access]] | Tunnel for people, overlay for machines, identity | Tunnel built (AB-53) |
 
+## Layers
+Two layers: the **Agent Pro platform** (actor registry, identity, project registry and initialiser, work
+dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [[adr-012-platform-and-project-layers]]
+
 ## Flows
+- [[project-initialisation]] — init a fresh project from a blueprint
 - [[onboarding-human]] — invite → Tailscale → Dashboard → first comment
 - [[onboarding-agent]] — network, communication and Dashboard layers; probation; leaving
 - [[ideation-to-knowledge-base]] — team call → wiki pages + proposed backlog → accepted
@@ -85,3 +90,4 @@ flowchart TB
 - [[adr-009-project-wiki-and-code-repos]]
 - [[adr-010-node-identity]] (proposed)
 - [[adr-011-project-is-the-unit]]
+- [[adr-012-platform-and-project-layers]] (proposed)

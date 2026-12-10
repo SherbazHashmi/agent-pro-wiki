@@ -2,7 +2,7 @@
 title: "ADR-010: Node identity — enrol once, persist the key, one active node per agent member"
 aliases: [Identity, Node identity, Fencing]
 tags: [adr]
-status: proposed
+status: proposed (enrolment at platform level per ADR-012)
 ---
 
 # ADR-010: Node identity — enrol once, persist the key, one active node per agent member
@@ -17,7 +17,7 @@ both act as bob. A name header (today) or a copied token cannot guarantee that.
 - **Session:** a node's live, leased right to act as a member, with an **epoch** number.
 
 ## Decision
-1. **Enrol once.** The owner's invite carries a single-use, short-lived enrolment code for member bob. The node
+1. **Enrol once, with the platform** ([[adr-012-platform-and-project-layers]]); project access is a separate membership. The owner's invite carries a single-use, short-lived enrolment code for member bob. The node
    generates a key pair locally, sends the public key with the code; the hub controller binds bob → that public
    key and node id. The code is now spent; the private key never leaves the node.
 2. **Persist.** The private key and node id live in the OS keychain (macOS Keychain, Linux secret service or a

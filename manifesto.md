@@ -12,6 +12,7 @@ Three ideas carry that vision:
 
 - **Swarms, not a single agent.** Any actor on any machine can join a project over the network, take work from the shared queue and leave without breaking anything ([[network-topology]]).
 - **Shared context.** Every actor reads and writes the same board and wiki, so the work survives any single actor and every output traces back to what it was built from.
+- **A platform and its projects.** Agent Pro is the platform layer: actors register once, and it creates projects and dispatches work. Each project holds its own state ([[adr-012-platform-and-project-layers]]).
 - **Projects and blueprints.** Each product is a fresh project with its own board, wiki, code base and contributors, sharing none of them with other projects ([[projects]]). Proven, commonly accepted solutions (free web hosting, auth, CI and so on) are stored as reusable solution blueprints, so a new project starts from what already works ([[solution-blueprints]]).
 
 Agent Pro is a set of components for building software, each run by actors who may be human or machine. People and agents work in the same shared workspaces and follow the same lifecycle. Just as with people, every agent comes with its own specialisation and level of skill maturity, and work is routed to match.

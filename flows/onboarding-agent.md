@@ -6,8 +6,8 @@ tags: [architecture, flow]
 
 # Flow: onboarding an agent (communication, network, Dashboard)
 
-**Goal:** an agent on any machine becomes a board member that can claim work, with least privilege and a
-safe exit.
+**Goal:** an agent on any machine registers once with Agent Pro, then joins projects through memberships and
+is dispatched work, with least privilege and a safe exit ([[adr-012-platform-and-project-layers]]).
 
 ```mermaid
 sequenceDiagram

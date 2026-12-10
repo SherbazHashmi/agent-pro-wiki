@@ -38,6 +38,8 @@ flowchart TB
 | Simple networking | N spokes need N links, not N² |
 
 ## Hub
+- Runs the **platform controller** (actor registry, project registry, dispatcher) and the project boards
+  ([[adr-012-platform-and-project-layers]]).
 - **Hub controller** is the only door to the shared state; the store behind it is SQLite on the hub or
   Firestore ([[adr-008-state-behind-hub-controller]]). Spokes never touch the store directly.
 - Runs the board server, wiki store and stream, bound to localhost and published on the tailnet only
