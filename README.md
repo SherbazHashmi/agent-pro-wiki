@@ -46,6 +46,7 @@ flowchart TB
 ```
 
 ## Plan
+- [Build sheets](build/README.md) — one short page per upcoming feature; what the build agent reads
 - [[capability-map]] — what it takes to make swarming work, tasks and tickets, build order
 
 ## Foundations
