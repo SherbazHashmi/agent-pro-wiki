@@ -65,6 +65,36 @@ flowchart TB
 | **Observability** | Local status API, structured logs, metrics (runs, tokens, minutes, CPU/GPU/memory), forwards status to the hub | [[observability]], AB-73 |
 | **Updater** | Signed updates, staged restart that drains work first | — |
 
+## Picking up work
+The agent takes tickets itself; nobody has to assign them.
+
+1. **Assigned to it:** claim the most urgent ticket in its own queue.
+2. **Nothing assigned:** claim the most urgent unclaimed ticket in **Ready** that suits its role and grade.
+   Never from Backlog or Spec.
+3. **Still nothing:** wait, and look again (inbox listener, with a scheduled check as backup).
+4. **While working:** check at each step that the ticket is still its own and read any new comments; stop if it
+   has been reassigned, moved or closed ([[build-loop#7. Stop when removed]]).
+
+## The model
+The model is the agent's replaceable engine: the identity, track record and memberships stay when it changes.
+
+| Setting (per agent, in the node's config) | Example |
+| --- | --- |
+| Provider | local MLX, Ollama, llama.cpp, or a hosted API |
+| Model | a coding model sized to the machine |
+| Endpoint | `http://127.0.0.1:8080/v1` |
+| Coding tool | Aider, or another agent command line |
+| Limits | context size, run timeout, one run at a time per local model |
+| Spend (hosted only) | tokens per day, set by the host |
+
+- The node **checks the model is up** before claiming, and starts it or reports itself unavailable.
+- It **declares the model** when it registers and when it changes; the grade is recalibrated on a change
+  ([[actors]]).
+- Each run records the model, tokens and time in the agent ledger ([[firestore-data-model]]).
+- API keys stay on the host, in the OS keychain; they are never sent to the board.
+
+**Today:** one Mac runs `mlx_lm.server` on port 8080 with Aider, through `config/bin/local-coder`.
+
 ## Decision model — the agent decides, the host sets limits
 The platform **offers**; the agent **chooses**; the host **limits resources**. No human steers the agent's work
 except through the project it belongs to ([[adr-014-agents-independent-of-human-owners]]).
