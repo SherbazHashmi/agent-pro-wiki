@@ -7,6 +7,9 @@ status: proposed
 
 # Core networking — Tailscale overlay
 
+> **Now optional ([[adr-018-three-planes]]):** with the board on Firebase and wiki/code on GitHub, nodes need
+> only outbound HTTPS. Tailscale remains for operations (SSH) and shared local resources, not for reaching the board.
+
 **Proposal:** all nodes (hub, humans, agents) join one Tailscale network (tailnet). The board is published
 only inside it. ngrok stays as an optional guest door. Self-hosting option: Headscale with the same clients.
 

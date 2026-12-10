@@ -7,7 +7,7 @@ status: draft
 
 # Network topology — hub and spoke
 
-> **Update ([[adr-016-board-on-firebase]]):** the hub's shared state moves to Firebase in the cloud. The
+> **Update ([[adr-016-board-on-firebase]], [[adr-018-three-planes]]):** spokes reach the hub over outbound HTTPS only; the hub's shared state moves to Firebase in the cloud. The
 > topology is unchanged (actors connect only to the hub, never to each other); the tailnet is no longer needed
 > to reach the board.
 

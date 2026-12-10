@@ -17,7 +17,13 @@ exact SPEC section for *what*.
 > **Obsidian:** open the **repository root** as the vault so `[[SPEC]]` resolves to `config/board/SPEC.md`.
 > On GitHub, every note also carries a plain relative link to SPEC.md.
 
-## Map
+## Planes
+Agent Pro is three planes ([[adr-018-three-planes]]):
+- **Knowledge plane:** task state (board), wiki, code, blueprints.
+- **Control plane:** identity, registry, workflow rules, dispatch, persistent actors, observability.
+- **Compute plane:** nodes running agents and models, reaching everything over outbound HTTPS.
+
+## Map (components)
 
 ```mermaid
 flowchart TB
@@ -103,3 +109,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-015-persistent-stores]] (proposed)
 - [[adr-016-board-on-firebase]] (proposed; supersedes ADR-008's store and access rule)
 - [[adr-017-unified-identity]] (proposed)
+- [[adr-018-three-planes]] (proposed)

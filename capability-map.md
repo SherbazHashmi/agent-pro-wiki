@@ -7,6 +7,10 @@ updated: 2026-12-10
 
 # Capability map — what it takes to make swarming work
 
+Organised by plane ([[adr-018-three-planes]]): **knowledge** = board, wiki, code, blueprints; **control** =
+identity, persistent state rules, platform layer, governance, observability; **compute** = node software,
+models, onboarding of machines, dashboards on each machine. Networking is outbound HTTPS; Tailscale is optional.
+
 Stores: [[adr-015-persistent-stores]] (board, wiki, code per project; blueprints and registry at the platform).
 Each capability lists its design and build tasks with their tickets. **New** = filed with this map.
 
