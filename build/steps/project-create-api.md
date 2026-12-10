@@ -1,6 +1,6 @@
 # Checklist: create a project from one request (logic)
 
-`project_create.create` and `project_github.create_repos` already exist. No server changes here.
+`project_create.create`, `project_github.create_repos` and `team.py` already exist. No server changes here.
 
 - [ ] Create `project_api.py`:
 ```python
@@ -11,6 +11,7 @@ import shutil
 import project_create
 import project_github
 import project_store
+import team
 
 
 def find_gh():
@@ -31,6 +32,10 @@ def create_project(root, actor, data, gh=None):
         return 400, {'error': 'Name, short name and goal are required'}
     github = data.get('github') is True
     try:
+        seats = team.build_team(data.get('team'))
+    except (ValueError, TypeError, AttributeError) as e:
+        return 400, {'error': str(e)}
+    try:
         old = project_store.load(root, slug)
         if old['status'] == 'active' and (not github or old['code_repo'].get('url')
                                           and old['wiki_repo'].get('url')):
@@ -41,6 +46,10 @@ def create_project(root, actor, data, gh=None):
         project_create.create(root, slug, name, goal, actor['name'], context)
     except ValueError as e:
         return 400, {'error': str(e)}
+    record = project_store.load(root, slug)
+    if not record.get('team'):  # a retry keeps the team already chosen
+        record['team'] = seats
+        project_store.save(root, record)
     warning = None
     if github:
         gh = gh or find_gh()
@@ -59,4 +68,5 @@ def create_project(root, actor, data, gh=None):
 - [ ] Create `tests/test_project_api.py` with a temp root and a **fake** `gh` shell script (never the
   real one) that exits 1 for `repo view` and prints a URL for `repo create`. Assert: an agent actor
   gets 403; a missing goal gets 400; a human with `"github": true` gets 201 with both URLs; repeating
-  it gets 409; without `"github"` the fake script is never run.
+  it gets 409; without `"github"` the fake script is never run; `"team": {"builder": 2}` stores two
+  builder seats and `"team": {"builder": 0}` gets 400.

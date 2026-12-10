@@ -37,6 +37,19 @@
             }
         });
 
+        form.appendChild(el('h3', null, 'Which agents do you expect?'));
+        const counts = {};
+        [['scrum-master', 'Scrum master', 1, 1, 1], ['architect', 'Architect', 0, 0, 1],
+         ['builder', 'Builders', 1, 1, 5], ['qa', 'QA reviewer', 1, 0, 2],
+         ['supervisor', 'Supervisor', 1, 0, 1]].forEach(([role, text, value, min, max]) => {
+            const input = field(text, 'input');
+            input.type = 'number';
+            input.value = value;
+            input.min = min;
+            input.max = max;
+            counts[role] = input;
+        });
+
         const label = el('label');
         const github = el('input');
         github.type = 'checkbox';
@@ -68,7 +81,8 @@
                 },
                 body: JSON.stringify({
                     name: name.value, slug: slug.value, goal: goal.value,
-                    context: context.value, github: github.checked
+                    context: context.value, github: github.checked,
+                    team: Object.fromEntries(Object.entries(counts).map(([role, i]) => [role, Number(i.value)]))
                 })
             })
                 .then(res => res.json().then(data => ({ ok: res.ok, data })))
@@ -98,4 +112,5 @@
         overlay.appendChild(add);
 ```
 - [ ] Create `tests/test_project_modal_ui.py`: assert `projects.js` contains `function newProjectForm`,
-  `'+ New project'`, `method: 'POST'`, and does not contain `innerHTML`.
+  `'+ New project'`, `method: 'POST'`,
+  `Which agents do you expect?`, and does not contain `innerHTML`.

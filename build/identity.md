@@ -8,7 +8,7 @@ tags: [architecture, build]
 Comes right after projects. Full design: [[authentication]], [[adr-017-unified-identity]].
 
 ## One actor, many projects
-`<projects root>/actors.json`, a list of:
+A table `actors` in the platform database (`project_store.connect(root)`), one row per actor:
 ```json
 {"id": "alice", "kind": "human", "name": "Alice", "email": "alice@example.com", "status": "active"}
 ```
@@ -20,7 +20,7 @@ A project's `members[].name` is an actor `id` ([[projects]]).
   email raises `ValueError`; a human needs an email, an agent must not have one.
 - `get(root, id)`, `find_by_email(root, email)` (case-insensitive), `list_actors(root)`.
 - `revoke(root, id)`: sets status; records are never deleted.
-- Save atomically (temp file, then rename).
+- Create the table if it is missing.
 
 ## Sign-in (lead)
 | Who | How |

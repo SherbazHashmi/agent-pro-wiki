@@ -17,7 +17,7 @@ Slug: `^[a-z][a-z0-9-]{1,30}$`, not ending in `-`, no `--`.
 | Folder | `<root>/agent-pro/` |
 | Ticket key | `AP` (first letter of each word, upper case; one word: its first 3 letters) |
 
-## Record: `<root>/<slug>/project.json`
+## Record (a row in the database, `<root>/platform.db`)
 ```json
 {"slug": "agent-pro", "name": "Agent Pro", "key": "AP", "goal": "one line",
  "context": "what every agent should know, max 2000 characters",
@@ -35,10 +35,7 @@ Slug: `^[a-z][a-z0-9-]{1,30}$`, not ending in `-`, no `--`.
 - `new_record(root, slug, name, goal, owner, context="", now=None) -> dict` as above.
   Context over 2000 characters raises `ValueError` saying to put it in the wiki.
 
-## Module `project_store.py`
-- `default_root()`: env `BOARD_PROJECTS_ROOT`, else `~/Dashboard-Workspace/projects`.
-- `save(root, record)`: write `project.json` atomically (temp file, then rename).
-- `load(root, slug) -> dict`; unknown slug raises `KeyError`. Validate the slug first.
-- `list_projects(root) -> list`, sorted by name; missing root gives `[]`; skip unreadable records.
+## Storage
+See [steps/project-store](steps/project-store.md).
 
 Python 3.9 standard library only.
