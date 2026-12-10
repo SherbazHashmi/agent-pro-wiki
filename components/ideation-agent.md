@@ -16,3 +16,8 @@ context) and **backlog items** (outcomes wanted) — the step before any spec ex
 Open: transcription source (Teams/Zoom/recording), and consent for recording.
 
 Source: [[manifesto]] (Platform components; Ideation comes before build)
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `projects/{p}`, wiki | Wiki pull request; proposed tickets in Backlog awaiting the product owner |

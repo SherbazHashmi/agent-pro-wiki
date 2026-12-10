@@ -17,6 +17,8 @@ exact SPEC section for *what*.
 > **Obsidian:** open the **repository root** as the vault so `[[SPEC]]` resolves to `config/board/SPEC.md`.
 > On GitHub, every note also carries a plain relative link to SPEC.md.
 
+![The swarm](assets/swarm-circle.svg)
+
 ## Planes
 Agent Pro is three planes ([[adr-018-three-planes]]):
 - **Knowledge plane:** task state (board), wiki, code, blueprints.

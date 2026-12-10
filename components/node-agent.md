@@ -107,3 +107,9 @@ except through the project it belongs to ([[adr-014-agents-independent-of-human-
 - Replaces `local-coder-queue` and the planned `worker.py` (AB-13) on remote machines.
 
 Related: [[onboarding-agent]] · [[adr-013-agent-decides-operator-overrides]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `actors/{self}/inbox`, `projects/{p}`, `tickets` | `plans`, `comments` (direct); claim, move, hand over, run results (functions) |
+| `sessions` (via functions) | lease renewal; ledger entries are written for it |

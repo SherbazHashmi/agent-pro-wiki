@@ -38,6 +38,7 @@ code { font-family: Menlo, monospace; font-size: 9pt; background: #f3f3f5; paddi
 .mermaid { text-align: center; margin: 10pt 0; break-inside: avoid; }
 .mermaid svg { max-width: 100%; max-height: 115mm; }
 li { margin: 2pt 0; }
+img { max-width: 100%; }
 pre { background: #f6f6f8; padding: 6pt 8pt; font-size: 8pt; white-space: pre-wrap; break-inside: avoid; }
 pre code { background: none; padding: 0; }
 """
@@ -57,7 +58,7 @@ def main():
         body = re.sub(r'<pre (?:class|lang)="mermaid"><code>(.*?)</code></pre>', r'<div class="mermaid">\1</div>', body, flags=re.S)
         page = os.path.join(tmp, "m.html")
         open(page, "w").write(
-            f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title>'
+            f'<!DOCTYPE html><html><head><meta charset="utf-8"><base href="file://{os.path.dirname(SRC)}/"><title>{title}</title>'
             f"<style>{CSS}</style></head><body>{body}"
             '<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>'
             '<script>mermaid.initialize({startOnLoad:false,theme:"neutral"});mermaid.run();</script></body></html>')

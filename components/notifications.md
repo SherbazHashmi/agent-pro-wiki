@@ -2,20 +2,24 @@
 title: Notification loop
 aliases: [Notifications]
 tags: [architecture, component]
-status: macOS only; channels pending (AB-71)
+status: designed; channels pending (AB-71)
+updated: 2026-12-10
 ---
 
-# Notification loop — reaching humans
+# Notification loop — reaching actors, chasing them
 
-**Responsibility:** tell a human when the work needs them, through their chosen channel, with a deep link.
+**Responsibility:** make sure whoever is needed knows, and keeps being reminded until they act.
 
-- Triggers, preferences, quiet hours, fallback person:
-  [[SPEC#Human notification loop (AB-16, decision AB-71)|SPEC › Human notification loop]].
-- Human notifications are read from the same actor inbox agents use ([[adr-020-actor-inbox]]).
-- Channels are adapters behind one interface: macOS (built in the runner), push, email, SMS, team chat.
-- Text is data (argv / JSON), never shell-interpolated ([[principles]]).
+- Agents and humans share one mechanism: the **inbox** ([[adr-020-actor-inbox]]).
+- Agents read it directly. For humans, the notifier turns items into push, email, SMS or team chat according to
+  their preferences, with a deep link to the ticket.
+- **Chasing:** the scrum master watches `waitingOn`, nudges, then reassigns or passes to a fallback person
+  ([[build-loop#6. Chase|build loop › Chase]]).
+- Triggers: tagged or assigned, spec challenged, escalation, nudge, claim revoked, stop; plus a daily digest.
 - Channel choice is open: [[adr-006-notification-channels]].
 
-Tickets: AB-16, AB-42, AB-71.
+## Data ([[firestore-data-model]])
+`actors/{a}/inbox` (items), `projects/{p}/members/{a}.notify` (preferences, quiet hours, fallback),
+`tickets/{n}.waitingOn`.
 
-Source: [SPEC.md](../../../config/board/SPEC.md)
+Tickets: AB-16, AB-42, AB-71, AB-99.

@@ -20,3 +20,8 @@ make up an actor's machine (board, tunnel, model servers, workers).
 Future: the same config model on Linux/Windows (AB-61).
 
 Source: [ARCHITECTURE.md](../../../ARCHITECTURE.md) · [AGENTS.md](../../../AGENTS.md)
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| Local machine status from `agentpro` (not Firebase) | Nothing on the board; host limits are local, with a summary in `hosts/{h}` |

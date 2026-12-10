@@ -26,3 +26,8 @@ Separate from the [[pm-board]]: the board says *what is happening*, the wiki say
 - Storage: `${WORKSPACE}/docs` for shared pages vs repo docs for code-adjacent specs.
 
 Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `projects/{p}.repos.wiki`, `tickets/{n}.docs` | Page content stays in git; board holds `{path, heading, commit}` references and the `decisions` index |

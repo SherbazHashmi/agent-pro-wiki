@@ -34,4 +34,9 @@ flowchart LR
 - Every backlog item and spec traces back to the conversation that produced it.
 - Recording needs consent from everyone in the call.
 
-Related: [[ideation-agent]] · [[manifesto#Platform components|manifesto › Ideation comes before build]]
+Related: [[ideation-agent]] · [[manifesto#The shared state|manifesto › The shared state]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `projects/{p}` | Wiki pages (git); `tickets` proposed in Backlog with `docs` links; `events` |

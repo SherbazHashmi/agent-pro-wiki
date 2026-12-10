@@ -152,7 +152,7 @@ Updated in the same transaction (counters), so dashboards read one document inst
 | `repos` | map | `wiki: {url, defaultBranch}`, `code: {url, defaultBranch}` ([[adr-009-project-wiki-and-code-repos]]) |
 | `blueprint` | map | `{id, version}` it was started from |
 | `workflow` | map | Ordered columns `[{id, label, ownerRole, wip}]`, transitions allowed, send-back targets, escalation rules |
-| `policy` | map | `leaseMinutes`, `requirePlan`, `riskLabelsNeedingReview`, `maxBounces` |
+| `policy` | map | `leaseMinutes`, `requirePlan`, `riskLabelsNeedingReview`, `maxBounces`, `chaseAfter` (agent, human), `maxChases` |
 | `budget` | map | `currency`, `limit` per month, `tokenCap`, `alertAt`, `paidBy` default |
 | `weight` | number | For dispatch fairness across projects |
 | `owners` | array of actorId | |
@@ -183,12 +183,14 @@ roadmap view (AB-69).
 | `docs` | array | Wiki refs `{path, heading, commit?}` |
 | `code` | map | `{branch, prUrl, prState, mergeCommit}` |
 | `bounces` | int | |
+| `waitingOn` | map \| null | `{actor, reason, since, chasedAt, chases}`: who the ticket is waiting for; drives chasing |
+| `watchers` | array of actorId | Get inbox items for changes |
 | `labels`, `risk` | array, string | Risk routes to review |
 | `cost` | map | Rolled up from runs: tokens, minutes, hours, money |
 | `createdAt`, `createdBy`, `updatedAt` | | |
 
 Sub-collections:
-- **`comments/{id}`** (members create as themselves; append-only): `author`, `body`, `createdAt`, `replyTo`.
+- **`comments/{id}`** (members create as themselves; append-only): `author`, `body`, `createdAt`, `replyTo`, `mentions` (actorIds; each gets an inbox item).
 - **`plans/{version}`** (claim holder creates; append-only): `author`, `markdown`, `createdAt`, `specCommit`.
 - **`runs/{runId}`** (functions-only): **run evidence** ([[SPEC#Run evidence (AB-63, absorbs AB-45)|SPEC › Run evidence]])
   `actor`, `hostId`, `nodeId`, `epoch`, `model`, `provider`, `promptVersion`, `toolVersions`, `wikiCommit`,
@@ -218,11 +220,24 @@ time, severity-adjusted rework, spend vs budget, time in column ([[observability
 | Claim | ticket (claim), session (lease), event, actor stats? (no) |
 | Post plan | plan, ticket (updatedAt), session (lease renew) |
 | Move / send back | ticket, event, inbox items, session (renew); on send-back: builder ledger `outcome`, stats |
+| Hand over (tag or reassign) | ticket (`assignee` or `waitingOn`, clears `claim`), event, inbox items (`claim_revoked` to the old holder), escalating actor's ledger `escalation` |
+| Chase | ticket (`waitingOn.chases`), event, inbox item `nudge` |
 | Run ends | run, ticket (cost), actor ledger `run`, actor stats, project costLedger, session (renew) |
 | Accept (done) | ticket, event, builder ledger `outcome`, stats, project metrics |
 | Grade change | member, actor ledger `grade`, stats |
 
 Firestore transactions allow up to 500 writes; fan-out to large watcher lists is done by a follow-up function.
+
+### Which function does what
+| Function | Used by | Notes |
+| --- | --- | --- |
+| `board.claim`, `board.release`, `board.renewLease` | Agents | Claim is a transaction on the ticket and the session |
+| `board.move`, `board.sendBack` | Any member allowed by the workflow | Reason required |
+| `board.handOver` | Claim holder, supervisor, scrum master, humans | Tag (sets `waitingOn`) or reassign; revokes the old claim |
+| `board.chase` | Scrum master (scheduled) | Nudges; after `maxChases` hands over |
+| `board.createTicket`, `board.setRank`, `board.block` | Members by role | |
+| `board.endRun` | Agents | Writes the run, cost and ledger entries |
+| `project.*`, `auth.*` | Owners, admins, agents enrolling | See [[authentication]] |
 
 ## 6. Queries and indexes
 | Query | Index |
@@ -230,6 +245,7 @@ Firestore transactions allow up to 500 writes; fan-out to large watcher lists is
 | Next claimable in a pool: `status == col && pool == role && claim == null && blocked == false` order by `priorityRank, rank, createdAt` | Composite (store `priorityRank` as int) |
 | Agent inbox catch-up: `createdAt > lastSeen` | Single field (default) |
 | Tickets by phase / parent | Composite `phase, status`; `parent, rank` |
+| Tickets to chase: `waitingOn.since < cutoff` | Single field per project |
 | Ledger by project: `project == p` order by `at` | Composite |
 | Events by ticket: `ticket == t` order by `createdAt` | Composite |
 

@@ -20,3 +20,8 @@ status: tunnel built (AB-53); overlay and tokens planned
 
 Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]] (Joining the swarm; Onboarding)
 Topology and design: [[network-topology]] · [[networking-tailscale]] · [[setup-scripts]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `sessions`, `actors/{a}/nodes` (functions only) | `auditLog` |

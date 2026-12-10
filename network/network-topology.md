@@ -69,4 +69,4 @@ branch and resumes from the last event seen ([[pickup-and-locking]]).
   project moves to its own hub ([[adr-011-project-is-the-unit]]).
 - **Federation:** hubs exchanging tickets with each other, still never spoke-to-spoke.
 
-Related: [[networking-tailscale]] · [[setup-scripts]] · [[manifesto#Decentralised, ad-hoc teams|manifesto › Decentralised teams]]
+Related: [[networking-tailscale]] · [[setup-scripts]] · [[manifesto#How it is built|manifesto › How it is built]]

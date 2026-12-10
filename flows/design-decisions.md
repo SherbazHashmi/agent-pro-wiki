@@ -25,8 +25,8 @@ flowchart TB
 - **Open question while specifying** (architect).
 - **Spec challenge:** an actor finds the spec wrong or contradictory and sends the ticket back to Spec,
   assigned to a human, with the problem and a proposed amendment
-  ([[manifesto#The board runs the loop|manifesto › Challenging the spec]]).
-- **Escalated trade-off** from the supervisor ([[build-loop#Escalation pathing|escalation pathing]]).
+  ([[manifesto#The loop every actor runs|manifesto › The loop every actor runs]]).
+- **Escalated trade-off** from the supervisor ([[build-loop#5. Hand over — escalation pathing|escalation pathing]]).
 - **Raised by a human** (cost, risk, scope).
 
 ## Mechanics
@@ -38,3 +38,8 @@ flowchart TB
 - The outcome is written as an ADR under `decisions/` and the spec is amended; the ticket links both.
 
 Examples: [[adr-005-public-access-basic-auth]] (decided), [[adr-006-notification-channels]] (open).
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `projects/{p}.deciders`, `tickets` | Decision `tickets` (`type: decision`, `waitingOn` the deciders), inbox items, `decisions` index, ADR in the wiki |

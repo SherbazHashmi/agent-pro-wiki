@@ -36,6 +36,7 @@ flowchart LR
 | `sent_back` | QA or supervisor returns its ticket | Re-claim and take the reason into context |
 | `instruction` | Supervisor writes explicit instructions | Follow at the next checkpoint |
 | `unblocked` | A dependency is done | Ticket becomes claimable |
+| `nudge` | Scrum master chases something waiting on this actor | Answer, act, or hand it on |
 | `stop` (urgent) | A project owner or governance stops its work | Stop immediately, release with a reason |
 
 ### How the agent reads it

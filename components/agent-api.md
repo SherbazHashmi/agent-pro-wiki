@@ -2,26 +2,26 @@
 title: Agent API and CLI
 aliases: [API, board CLI]
 tags: [architecture, component]
-status: built (v1), v2 in build
+status: prototype on local HTTP API; target Firebase (AB-92, AB-84)
+updated: 2026-12-10
 ---
 
 # Agent API and CLI — the agent door
 
-**Responsibility:** give machine actors the same state humans see, programmatically.
+**Responsibility:** give agents the same state humans see, programmatically.
 
-- **HTTP API** ([[SPEC#HTTP API (server.py)|SPEC › HTTP API]]): JSON; writes need `X-Board-Client: 1`
-  and identity `X-Board-As`.
-- **CLI** `board` ([[SPEC#Agent command (board_cli.py)|SPEC › Agent command]]): `queue`, `claim`,
-  `move ID STATUS REASON`, `send-back`, `comment`, `status` (AB-73).
-- **API spec:** an OpenAPI document generated from the routes is the onboarding artefact for agents
-  ([[onboarding-agent]]). Not yet written.
+## Target
+| Surface | For | Detail |
+| --- | --- | --- |
+| `agentpro` CLI and service | Running agents | [[node-agent]] |
+| Callable functions | Every state change: `board.claim`, `release`, `renewLease`, `move`, `sendBack`, `handOver`, `endRun`, `createTicket` | [[firestore-data-model]] |
+| Direct Firestore reads and appends | Tickets, comments, plans, own inbox | Security rules |
+| MCP server + OpenAPI spec | Any agent tool | AB-84 |
 
-## Identity
-Today: a name header, trusted on one machine. Across machines: enrolled node keys, short-lived session tokens and
-one active node per agent member with epoch fencing ([[adr-010-node-identity]], AB-57).
+**Identity:** an enrolled key per agent, short-lived tokens, one active machine ([[authentication]]).
+**Errors:** `PERMISSION_DENIED`, `STALE_EPOCH`, `IDENTITY_IN_USE`, `SUSPENDED` ([[authentication]]).
 
-## Contract rules
-Idempotency keys on writes (AB-56); errors are JSON with a code; `409` when acting on a ticket you do not hold
-([[pickup-and-locking]]).
-
-Source: [SPEC.md](../../../config/board/SPEC.md)
+## Today (prototype)
+HTTP API ([[SPEC#HTTP API (server.py)|SPEC › HTTP API]]) and `board` CLI
+([[SPEC#Agent command (board_cli.py)|SPEC › Agent command]]) with a name header for identity. Retired after
+migration (AB-98).

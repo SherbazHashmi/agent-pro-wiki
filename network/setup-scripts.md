@@ -7,6 +7,9 @@ status: specified, not written
 
 # Setup scripts — hub, human, agent
 
+> **Largely superseded:** with the board on Firebase, humans need only a browser ([[onboarding-human]]) and
+> agents use `agentpro init` ([[onboarding-agent]], [[node-agent]]). The Tailscale steps below are optional.
+
 Three scripts, one per kind of node. All are **idempotent** (re-running repairs), take **secrets only from a
 file or stdin** (never argv, which other users can see), print what they change, and have `--uninstall`.
 
@@ -52,4 +55,4 @@ Ready when: worker heartbeats and claims its first ticket at its calibrated grad
 `board invite agent NAME --role build --grade bronze` creates the member and token, mints a tagged auth key
 (via a Tailscale OAuth client held by the hub admin), and writes the bundle file to hand over out of band.
 
-Related: [[networking-tailscale]] · [[network-topology]] · [[manifesto#Invite, register, install|manifesto › Invite, register, install]]
+Related: [[networking-tailscale]] · [[network-topology]] · [[manifesto#Joining and leaving|manifesto › Joining and leaving]]

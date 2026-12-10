@@ -44,3 +44,8 @@ repos ([[adr-009-project-wiki-and-code-repos]]).
 - Agents receive the blueprint as linked context, recorded in run evidence.
 
 Related: [[projects]] · [[wiki]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `blueprints/{id}` (index) | `projects/{p}.blueprint {id, version}`; contents in the blueprint git repo |

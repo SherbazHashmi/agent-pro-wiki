@@ -2,60 +2,71 @@
 title: "Flow: build loop"
 aliases: [Build, Feedback loop, Escalation]
 tags: [architecture, flow]
+updated: 2026-12-10
 ---
 
-# Flow: build loop — tickets, comments, feedback, context, escalation
+# Flow: build loop — pick up, raise early, hand over, chase, stop
 
-**Goal:** a cheap actor builds a ticket from written context, gets fast feedback, and escalates along a
-fixed path when it is stuck — never silently spinning.
+**Goal:** a cheap actor builds from written context, speaks up early, hands work to whoever can fix it, and
+never wastes effort on a ticket that is no longer its own.
 
 ```mermaid
 flowchart TB
-  CL[Claim ticket<br/>lock + lease] --> CTX[Query context:<br/>ticket, comments, spec, wiki, related tickets]
-  CTX --> PL[Post plan] --> WK[Build: edit + test]
-  WK -->|tests pass| PR[PR + comment] --> QA{QA}
-  QA -- pass --> HQ[Human QA]
-  QA -- send back + reason --> CTX
-  WK -->|stuck| ESC{{Escalation path}}
-  ESC --> CTX
+  CL[Claim] --> CTX[Read ticket, comments, spec, wiki]
+  CTX --> PL[Post plan] --> ST[Next step: edit / test / PR]
+  ST --> IN{Check inbox:<br/>still mine?}
+  IN -- removed or stop --> STOP[Stop, note progress, release]
+  IN -- yes --> OK{Problem?}
+  OK -- no, more steps --> ST
+  OK -- no, done --> QA[Move to QA with reason]
+  OK -- question --> CM[Comment + tag] --> ST
+  OK -- stuck / wrong spec / needs a human --> HO[Hand over] --> NEXT[Take another ticket]
+  QA -- send back --> CL
 ```
 
 ## 1. Claim
-Atomic claim with a lease, priority then rank ([[pickup-and-locking]]).
+Atomic claim with a lease ([[pickup-and-locking]]).
 
-## 2. Query context
-The actor reads, never guesses:
-- **Board:** the ticket, its comments and history, linked and dependent tickets, previous attempts' failures.
-- **Wiki:** linked spec sections, ADRs, docs; it records exactly what it read (run evidence,
-  [[SPEC#Run evidence (AB-63, absorbs AB-45)|SPEC › Run evidence]]).
-- **Ask, don't interrupt:** questions go as a ticket comment mentioning the owner, or to the scrum-master chat;
-  other agents' progress is read from status memory ([[observability]]).
+## 2. Read context
+- **Board:** the ticket, comments, history, linked tickets, previous attempts' failures.
+- **Wiki:** linked spec sections and decisions. The run records the wiki commit it read (run evidence).
 
 ## 3. Plan, build, comment
-- Plan first ([[SPEC#Plan before work (applies to every agent)|SPEC › Plan before work]]).
-- Comments are the record: progress against plan steps, decisions taken, blockers.
-- Automatic checks first: tests, watchdog, rollback of a failed attempt.
+Plan first; comment progress and decisions. Tests, a stall watchdog and rollback run locally and cost nothing.
 
-## 4. Feedback loop
-- Before each step the runner drains the agent's inbox for its ticket: new comments, instructions, a
-  reassignment or a stop request take effect at that checkpoint ([[adr-020-actor-inbox]]).
-- QA sends back with the failing check and a reason; `bounces` increments.
-- The next attempt receives the previous failure as context.
-- Humans comment on any ticket at any time; the agent picks comments up at its next step.
+## 4. Raise early
+A doubt goes in a comment immediately, with `@` mentions. If work can continue safely on other parts, it does;
+if not, the agent hands the ticket over rather than guess.
 
-## Escalation pathing
-| Level | Trigger | Who acts | What they do |
+## 5. Hand over — escalation pathing
+Handing over is one action (`board.handOver`) that **tags** (the ticket waits on someone) or **reassigns**
+(someone else now owns it), always with a reason.
+
+| Level | Trigger | Goes to | What they do |
 | --- | --- | --- | --- |
-| 0. Self | Test failure | Same actor | Retry with failure in context (max N attempts, rollback between) |
-| 1. Peer / same grade | Attempts exhausted, or a question | Scrum master | Clarify, split the ticket, or re-route to another actor of the same grade |
-| 2. Higher grade agent | 3 bounces, stall (no phase change), risk flag | Supervisor (gold agent) | Write explicit instructions; re-spec; re-assign up; or do the work if cheaper |
-| 3. Human | Supervisor can't resolve, budget cap hit, spec challenge, decision needed | Named human (owner/architect) | Decide ([[design-decisions]]), re-scope, or take the ticket |
+| 0. Self | Test failure | Same agent | Retry with the failure in context, rollback between attempts |
+| 1. Scrum master | Attempts used up, a routing question | Scrum master | Clarify, split, or re-route |
+| 2. Supervisor | Technically stuck, 3 bounces, risk label | Supervisor (gold) | Instruct, re-spec, reassign up, or do it |
+| 2s. Architect | Spec wrong or unclear | Back to Spec | Amend the spec |
+| 3. Human | Scope, design decision, access, budget, supervisor can't resolve | A named human | Decide ([[design-decisions]]), re-scope, or take it |
 
-- Every escalation is a move with a reason and notifies the receiver ([[notifications]]).
-- Stuck is detected, not declared: the agent's local heartbeat sees no phase change for N minutes, or its
-  remote lease expires ([[adr-019-local-heartbeat-remote-lease]])
-  ([[SPEC#Agent status memory (AB-73, extends AB-25/27/31)|SPEC › Agent status memory]]).
-- Paid tiers have budget caps; over budget the ticket waits for a human.
-- Cost of each level is recorded on the ticket ([[adr-004-cost-per-accepted-outcome]]).
+## 6. Chase
+Anything with `waitingOn` set is chased by the scrum master: a nudge after `chaseAfter` (default: agents 30
+minutes, humans 1 working day), and after `maxChases` (default 2) it is reassigned, or for a human, passed to
+their fallback ([[notifications]]).
 
-Related: [[sdlc-workflow]] · [[actors]] · [[manifesto#Cheap hands, superior supervision|manifesto › Cheap hands]]
+## 7. Stop when removed
+Before every step the agent drains its inbox ([[adr-020-actor-inbox]]). On `claim_revoked` or `stop` it ends
+the run, pushes its branch, comments where it got to, records the run (cost still counted) and takes other work.
+
+## Data ([[firestore-data-model]])
+| Step | Writes |
+| --- | --- |
+| Plan | `tickets/{n}/plans/{v}` |
+| Comment / tag | `tickets/{n}/comments`, inbox items for mentions |
+| Hand over | `tickets/{n}` (`assignee`, `waitingOn`), `events`, inbox, ledger `escalation` |
+| Chase | `tickets/{n}.waitingOn.chases`, `events`, inbox `nudge` |
+| Run ends | `tickets/{n}/runs`, ledger `run`, `costLedger`, `stats` |
+| Accept / send back | ledger `outcome`, `stats`, `metrics` |
+
+Related: [[sdlc-workflow]] · [[actors]] · [[manifesto#The loop every actor runs|manifesto › The loop every actor runs]]

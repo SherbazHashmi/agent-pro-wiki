@@ -1,29 +1,31 @@
 ---
 title: Observability
 tags: [architecture, component]
-status: partial
+status: designed
+updated: 2026-12-10
 ---
 
 # Observability
 
-Three layers, all read without interrupting anyone.
+All of it is read without interrupting anyone.
 
-| Layer | Question | Source |
+| Layer | Question | Source ([[firestore-data-model]]) |
 | --- | --- | --- |
-| Task | Where is each ticket and what is each agent doing? | Events, agent status memory (AB-73) |
-| Machine | Is each actor's machine healthy? | Dashboard service probes, model servers |
-| Outcome | Is the team delivering? | Accepted features, escaped defects, bounces, cost per accepted feature |
+| Task | Where is each ticket, who is it waiting on? | `tickets` (`status`, `claim`, `waitingOn`), `events` |
+| Agent | What is it doing now? | Locally: `agentpro status`. On the board: phase changes in `runs.phaseHistory` |
+| Machine | Is the host healthy? | The machine itself (CLI, Dashboard); not written to Firebase |
+| Outcome | Is the team delivering? | `metrics`, `costLedger`, each actor's ledger and `stats` |
 
-## Agent status memory
-The runner keeps `{ticket, step, phase, file, tests, attempt, minutes, tokens, now}` locally and publishes it to
-the board when the phase changes ([[adr-019-local-heartbeat-remote-lease]]);
-read by `board status`, card badges, the ticket timeline, the scrum-master chat. Stalls raise an event and a
-notification. → [[SPEC#Agent status memory (AB-73, extends AB-25/27/31)|SPEC › Agent status memory]]
+## Agent status
+The agent's machine watches it every few seconds and publishes only phase changes
+(planning → editing → testing → committing → done/failed) ([[adr-019-local-heartbeat-remote-lease]]). A stall is
+detected on the machine and posted once.
 
 ## Run evidence
-Every result traces to its spec hash, model, prompt, tools and commit
-([[SPEC#Run evidence (AB-63, absorbs AB-45)|SPEC › Run evidence]]).
+Each run records the model, prompt and tool versions, wiki and code commits, tokens, minutes, cost and result.
 
-Related: [[notifications]], [[adr-004-cost-per-accepted-outcome]]
+## Outcome measures
+Accepted outcomes, escaped defects, cost per accepted outcome, idea-to-accepted time, severity-adjusted rework
+([[adr-004-cost-per-accepted-outcome]], AB-90).
 
-Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]] (Observability)
+Related: [[notifications]] · [[manifesto]]

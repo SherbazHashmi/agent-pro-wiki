@@ -40,3 +40,8 @@ CLI sketch: `agentpro project init`, `agentpro project add-member bob --role bui
 `agentpro project archive`.
 
 Related: [[adr-012-platform-and-project-layers]] · [[projects]] · [[solution-blueprints]]
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `blueprints` | `projects/{p}`, `members`, `phases`, starter `tickets`; two git repos |

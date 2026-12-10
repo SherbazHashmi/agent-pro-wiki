@@ -24,6 +24,11 @@ per-step rollback. It is the prototype the worker generalises.
 
 ## Cost tiers
 Rules (free) → local model (free) → paid model only for supervision/review
-([[build-loop#Escalation pathing|escalation pathing]], [[adr-004-cost-per-accepted-outcome]]).
+([[build-loop#5. Hand over — escalation pathing|escalation pathing]], [[adr-004-cost-per-accepted-outcome]]).
 
 Source: [SPEC.md](../../../config/board/SPEC.md)
+
+## Data ([[firestore-data-model]])
+| Reads | Writes |
+| --- | --- |
+| `actors/{self}/inbox`, `tickets` | `runs`, ledger `run` entry, `costLedger` |
