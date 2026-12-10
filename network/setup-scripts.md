@@ -35,10 +35,11 @@ Ready when: board visible, comment posted, test notification received ([[onboard
 
 ## join-agent
 Input: an invite bundle file (`--invite FILE`, or stdin), mode 0600, containing hub address, a single-use
-tagged Tailscale auth key, the member name, role and a board token.
+tagged Tailscale auth key, the member name, role and a single-use enrolment code.
 1. Install Tailscale if missing; `tailscale up --auth-key=file:<tmp> --advertise-tags=tag:agent --hostname agent-<member>`;
    delete the temp key file.
-2. Install the worker and `board` CLI under the user's data dir; write the agent config with the board token (0600, user only).
+2. Install the worker and `board` CLI under the user's data dir; generate the node key pair and enrol with the
+   one-time code; store the private key in the OS keychain ([[adr-010-node-identity]]).
 3. Register with the board: model, specialisation, capacity, OS; sync the wiki; record spec version.
 4. Install the worker as a service: LaunchAgent (macOS), systemd user unit (Linux), Scheduled Task / service
    (Windows); register it with the Dashboard where present.

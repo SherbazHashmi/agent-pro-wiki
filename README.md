@@ -83,3 +83,4 @@ flowchart TB
 - [[adr-007-persistent-and-ad-hoc-actors]]
 - [[adr-008-state-behind-hub-controller]] (proposed)
 - [[adr-009-project-wiki-and-code-repos]]
+- [[adr-010-node-identity]] (proposed)

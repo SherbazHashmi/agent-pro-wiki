@@ -17,8 +17,8 @@ status: built (v1), v2 in build
   ([[onboarding-agent]]). Not yet written.
 
 ## Identity
-Today: a name header, trusted on one machine. Across machines: per-member scoped tokens (AB-57), see
-[[network-access]].
+Today: a name header, trusted on one machine. Across machines: enrolled node keys, short-lived session tokens and
+one active node per agent member with epoch fencing ([[adr-010-node-identity]], AB-57).
 
 ## Contract rules
 Idempotency keys on writes (AB-56); errors are JSON with a code; `409` when acting on a ticket you do not hold
