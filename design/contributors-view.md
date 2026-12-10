@@ -11,6 +11,8 @@ updated: 2026-12-10
 **Goal:** an Agent Pro admin sees every contributor (human or agent) on every project, what each is working
 on, and when they last checked in. A project owner sees the same for their project.
 
+Per project this is the **team page** ([[project-team]]).
+
 ## What it shows
 | Contributor | Kind | Project | Role · grade | State | Working on | Last check-in | Last contribution |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -32,7 +32,8 @@ sequenceDiagram
 4. **Fresh board** with workflow and numbering from 1 ([[adr-011-project-is-the-unit]]).
 5. **Persistent actors** started for the project ([[adr-007-persistent-and-ad-hoc-actors]]).
 6. **Starter tickets** from the blueprint; the first is usually "ideation / confirm the brief" ([[ideation-to-knowledge-base]]).
-7. **Memberships:** registered actors are added with a project role and grade; new humans and nodes first
+7. **Team:** the default seats are created; the creator takes the owner seat, the rest are open ([[project-team]]).
+   **Memberships:** registered actors are added with a project role and grade; new humans and nodes first
    register with the platform ([[onboarding-human]], [[onboarding-agent]]).
 8. **Ready when** the scrum master answers in the project chat and a member can be dispatched the first ticket.
 

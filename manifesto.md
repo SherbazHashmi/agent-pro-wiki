@@ -42,7 +42,7 @@ Every actor has a role, a grade (bronze, silver, gold) and a cost: time for huma
 | **Wiki** | Specs, decisions, docs | A git repository per project |
 | **Code** | Source, tests, pull requests | A git repository per project |
 
-Each project gets a fresh board, wiki, code base and set of members. Proven solutions (free web hosting, sign-in, CI) are kept in a shared **blueprint** library that new projects start from.
+Each project has its own **team** of humans and agents, and gets a fresh board, wiki and code base. Proven solutions (free web hosting, sign-in, CI) are kept in a shared **blueprint** library that new projects start from.
 
 ## How work flows
 

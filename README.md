@@ -57,6 +57,7 @@ flowchart TB
 | Module | One line | State |
 | --- | --- | --- |
 | [[pm-board]] | Tickets, queues, claims, events: the state of the work | Built, v2 in build (AB-5) |
+| [[project-team]] | Each project's team: seats by role, open seats, team page | Designed |
 | [[projects]] | Separate products: board, wiki, team, repos, budget | Proposed |
 | [[solution-blueprints]] | Library of proven solutions projects start from | Proposed |
 | [[wiki]] | Specs, decisions, docs: the state of the knowledge | Planned (AB-8) |

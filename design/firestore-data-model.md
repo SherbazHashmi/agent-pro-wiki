@@ -159,6 +159,7 @@ Updated in the same transaction (counters), so dashboards read one document inst
 | `policy` | map | `leaseMinutes`, `requirePlan`, `riskLabelsNeedingReview`, `maxBounces`, `chaseAfter` (agent, human), `maxChases` |
 | `budget` | map | `currency`, `limit` per month, `tokenCap`, `alertAt`, `paidBy` default |
 | `weight` | number | For dispatch fairness across projects |
+| `team` | map | `seats [{role, wanted, required}]` ([[project-team]]) |
 | `owners` | array of actorId | |
 | `deciders` | array of actorId | Default decision makers ([[design-decisions]]) |
 | `createdAt`, `createdBy` | | |
