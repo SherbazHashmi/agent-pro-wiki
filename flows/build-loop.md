@@ -37,6 +37,8 @@ The actor reads, never guesses:
 - Automatic checks first: tests, watchdog, rollback of a failed attempt.
 
 ## 4. Feedback loop
+- Before each step the runner drains the agent's inbox for its ticket: new comments, instructions, a
+  reassignment or a stop request take effect at that checkpoint ([[adr-020-actor-inbox]]).
 - QA sends back with the failing check and a reason; `bounces` increments.
 - The next attempt receives the previous failure as context.
 - Humans comment on any ticket at any time; the agent picks comments up at its next step.

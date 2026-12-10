@@ -55,6 +55,7 @@ flowchart TB
 ```
 actors/{actorId}                kind, display name, sponsor, status (active/suspended), grade history
 actors/{actorId}/nodes/{nodeId} public key, host, created, revoked
+actors/{actorId}/inbox/{itemId} kind, project, ticket, from, summary, priority, createdAt, readAt   (ADR-020)
 sessions/{actorId}              node, epoch, lease_until            (functions only)
 projects/{p}                    key, counter, workflow, budgets, repos
 projects/{p}/members/{actorId}  role, grade, persistent

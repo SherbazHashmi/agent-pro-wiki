@@ -11,6 +11,7 @@ status: macOS only; channels pending (AB-71)
 
 - Triggers, preferences, quiet hours, fallback person:
   [[SPEC#Human notification loop (AB-16, decision AB-71)|SPEC › Human notification loop]].
+- Human notifications are read from the same actor inbox agents use ([[adr-020-actor-inbox]]).
 - Channels are adapters behind one interface: macOS (built in the runner), push, email, SMS, team chat.
 - Text is data (argv / JSON), never shell-interpolated ([[principles]]).
 - Channel choice is open: [[adr-006-notification-channels]].

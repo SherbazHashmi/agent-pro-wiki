@@ -111,3 +111,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-017-unified-identity]] (proposed)
 - [[adr-018-three-planes]] (proposed)
 - [[adr-019-local-heartbeat-remote-lease]] (proposed)
+- [[adr-020-actor-inbox]] (proposed)

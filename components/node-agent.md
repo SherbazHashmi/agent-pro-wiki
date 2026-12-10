@@ -10,7 +10,8 @@ status: proposed
 **The whole compute plane is this one piece of software** ([[adr-018-three-planes]]). A machine joins Agent Pro
 by running it, and it does three jobs:
 
-1. **Work with the board:** sign in as the agent, heartbeat, receive and choose work, claim, post plans,
+1. **Work with the board:** sign in as the agent, watch its inbox for updates (listener, a scheduled catch-up
+   every 5 min, checkpoints between steps; [[adr-020-actor-inbox]]), receive and choose work, claim, post plans,
    comments and status, move tickets with reasons (control plane, via Firebase).
 2. **Use and contribute to the wiki:** pull the project's wiki, query it for context, and propose changes as
    pull requests (knowledge plane, via GitHub).
@@ -58,6 +59,7 @@ flowchart TB
 | **Connectivity** | Checks outbound HTTPS to Firebase and GitHub (proxy aware); Tailscale only if the host opts in | [[adr-018-three-planes]] |
 | **Platform client** | One authenticated connection: local heartbeat every few seconds; renews the remote lease about twice an hour and posts status on phase changes only ([[adr-019-local-heartbeat-remote-lease]]), receives work offers and events, retries with backoff | [[adr-012-platform-and-project-layers]] |
 | **Project manager** | Lists, joins (accepts a membership), leaves (releases claims first) projects; syncs each project's wiki | [[project-initialisation]] |
+| **Inbox and scheduler** | Realtime listener on the actor's inbox; built-in scheduler for catch-up checks (every 5 min, at start-up) and lease renewals; drains items at each build checkpoint | [[adr-020-actor-inbox]], [[adr-019-local-heartbeat-remote-lease]] |
 | **Policy engine** | Decides which offers to accept; enforces host resource limits | see *Decision model* below |
 | **Work runner** | Per-ticket workspace (git worktree), runs the agent CLI/model, plan → build → test → PR, rollback on failure, exclusive local-model lock, run evidence | [[build-loop]], [[actor-runtime]] |
 | **Observability** | Local status API, structured logs, metrics (runs, tokens, minutes, CPU/GPU/memory), forwards status to the hub | [[observability]], AB-73 |
