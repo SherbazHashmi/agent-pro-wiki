@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # Agentic development model — architecture
 
-Modular design for the platform described in the [[manifesto]]: humans and agents (actors) build software
+Modular design for **Agent Pro**, the platform described in the [[manifesto]]: humans and agents (actors) build software
 together on shared state, through a lifecycle, with intelligence allocated by cost and risk.
 Each module below is one note. The implementation contract lives in [[SPEC]]
 ([SPEC.md](../../config/board/SPEC.md)); these notes explain *why* and *how the parts fit*, and link to the
@@ -46,6 +46,8 @@ flowchart TB
 | Module | One line | State |
 | --- | --- | --- |
 | [[pm-board]] | Tickets, queues, claims, events: the state of the work | Built, v2 in build (AB-5) |
+| [[projects]] | Separate products: board, wiki, team, repos, budget | Proposed |
+| [[solution-blueprints]] | Library of proven solutions projects start from | Proposed |
 | [[wiki]] | Specs, decisions, docs: the state of the knowledge | Planned (AB-8) |
 | [[agent-api]] | The agent door: HTTP API, `board` CLI, API spec | Built (v1), v2 in build |
 | [[dashboard-app]] | The human door: desktop app, web board, local service control | Built |
@@ -56,10 +58,17 @@ flowchart TB
 | [[network-access]] | Tunnel for people, overlay for machines, identity | Tunnel built (AB-53) |
 
 ## Flows
-- [[sdlc-workflow]] — columns, owners, send-back, escalation-only review
-- [[pickup-and-locking]] — how an agent finds, locks and keeps work
-- [[joining-the-swarm]] — invite, register, install, calibrate, leave
-- [[supervision-and-escalation]] — when gold instructs, re-assigns or does the work
+- [[onboarding-human]] — invite → Tailscale → Dashboard → first comment
+- [[onboarding-agent]] — network, communication and Dashboard layers; probation; leaving
+- [[ideation-to-knowledge-base]] — team call → wiki pages + proposed backlog → accepted
+- [[design-decisions]] — agents prepare, named humans decide, ADR recorded
+- [[build-loop]] — claim, query context, plan, build, feedback, escalation pathing
+- Supporting: [[sdlc-workflow]] · [[pickup-and-locking]]
+
+## Network
+- [[network-topology]] — hub (shared context) and spokes (actors)
+- [[networking-tailscale]] — the tailnet, tags, ACLs, publishing the board
+- [[setup-scripts]] — hub-setup, join-human, join-agent
 
 ## Operations
 - [[operations]] — backups, DR, merge queue, feature acceptance, release, roadmap

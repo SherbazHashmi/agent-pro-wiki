@@ -34,7 +34,7 @@ Board members and column owners: [[SPEC#Workflow v2 — the board is the agents'
   pass rate, bounces and reviewer verdicts move the grade.
 - **Cost is on the ticket:** human hours + agent tokens, so cost per accepted feature is visible.
 - Routing: cheapest grade that has passed similar work; move up only on signal
-  ([[supervision-and-escalation]]).
+  ([[build-loop#Escalation pathing|escalation pathing]]).
 
 Open: grade per skill (capability profiles) was considered and **not adopted** for now.
 

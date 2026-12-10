@@ -8,5 +8,5 @@ status: accepted
 
 **Context.** Cheapest-per-call routing can cost more overall through bounces and rework.
 **Decision.** Record human hours and agent tokens per ticket; measure cost per feature the product owner
-accepts; route by grade history ([[actors]], [[supervision-and-escalation]]).
+accepts; route by grade history ([[actors]], [[build-loop#Escalation pathing|escalation pathing]]).
 **Consequences.** Needs run evidence and cost capture on every run ([[observability]]); grades become data.
