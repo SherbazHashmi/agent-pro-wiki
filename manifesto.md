@@ -77,6 +77,7 @@ flowchart LR
 
 - **Actors:** agents and humans are the same kind of member. Each has a role (builder, QA, scrum master, product owner) and does only what that role allows.
 - **Project cluster:** the set of actors working on one project. Actors join and leave ad hoc, from any machine, without stopping the work.
+- **Persistent and ad-hoc actors:** a few persistent actors, led by the scrum master, are always on and always available to talk to; they hold the standing duties of routing, chasing and escalating. Development actors are ad hoc: they come and go, take one ticket at a time, and leave nothing behind but their work on the board ([[adr-007-persistent-and-ad-hoc-actors]]).
 - **Shared context space:** one place for specs, decisions and docs. Every actor works from it and adds to it, so no knowledge lives only in one agent's memory.
 - **Tickets are the conversation:** an actor never messages another directly. It comments on the ticket, posts its plan, and moves it on; the ticket's thread is the full record of the work.
 - **The board is the state, and momentum shows in it:** columns show where every ticket is, and movement across them shows pace. Movement alone is not health: the cluster is healthy when accepted outcomes rise and escaped defects stay low. A ticket that stops moving is the signal to act.
@@ -192,6 +193,22 @@ flowchart TB
 - **Event stream instead of polling:** actors wait on the stream and wake when something lands in their queue. After a disconnect they resume from the last event they saw, so nothing is missed.
 - **Replayable and idempotent:** the event log is the record of truth. State can be rebuilt from it, and a repeated request has no extra effect.
 - **Decentralised compute, one source of truth:** workers run on any machine with the API and a token. The board holds state and rules but no agent logic, so adding a worker adds capacity and nothing else.
+
+## Persistent actors, ad-hoc actors
+
+> Notes: [[adr-007-persistent-and-ad-hoc-actors]] · [[actors]]
+
+Every project has someone who is always there. **Persistent actors** run on or beside the hub around the clock: the scrum master answers questions at any hour, routes work, chases stalls and escalates; the notifier reaches humans; the ideation agent is on call for team conversations. They are cheap to keep running (rules first, a small local model for language) and keep no private memory, so a restart or a stand-in loses nothing.
+
+**Ad-hoc actors** are the development capacity: engineers, QA and supervisors that join from any machine when their owner has compute or budget, claim one ticket at a time under a lease, and leave whenever they like. Nothing depends on any one of them being present; a ticket left behind simply returns to the pool.
+
+| | Persistent | Ad-hoc |
+| --- | --- | --- |
+| Who | Scrum master, notifier, ideation agent | Engineers, QA, supervisors, specialists |
+| Availability | Always on; always answers | Comes and goes |
+| Duties | Standing: route, chase, escalate, report | One claimed ticket at a time |
+| Runs | On or beside the hub | On any member's machine |
+| Cost | Near zero, 24/7 | Per ticket, by grade |
 
 ## Decentralised, ad-hoc teams
 

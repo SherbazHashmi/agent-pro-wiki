@@ -80,3 +80,4 @@ flowchart TB
 - [[adr-004-cost-per-accepted-outcome]]
 - [[adr-005-public-access-basic-auth]]
 - [[adr-006-notification-channels]] (open)
+- [[adr-007-persistent-and-ad-hoc-actors]]

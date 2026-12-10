@@ -21,7 +21,8 @@ file or stdin** (never argv, which other users can see), print what they change,
 2. `tailscale up --advertise-tags=tag:hub` (admin approves in browser).
 3. `tailscale serve --bg --https=443 http://127.0.0.1:3030`; write the hub name into the board's host allowlist.
 4. Show the policy file to apply (`config/network/tailscale-policy.hujson`).
-5. Verify: `https://<hub>.<tailnet>.ts.net/api/health` answers from another node.
+5. Install the persistent actors for each project (scrum master, notifier) as supervised hub services.
+6. Verify: `https://<hub>.<tailnet>.ts.net/api/health` answers from another node.
 
 ## join-human
 Input: an invite (hub address, member name). No secrets: the person signs in to Tailscale themselves.

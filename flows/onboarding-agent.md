@@ -33,6 +33,11 @@ sequenceDiagram
 | **Communication** | Board token scoped to one project and role; talks only to the board API and event stream | [[agent-api]], [[adr-002-board-as-message-bus]] |
 | **Dashboard** | Worker (and local model, if any) registered as Dashboard services: health, logs, start/stop | [[dashboard-app]], [[actor-runtime]] |
 
+## Persistent or ad-hoc
+This flow onboards **ad-hoc** actors (development capacity). **Persistent** actors (scrum master, notifier) are
+installed by `hub-setup` as hub services, one per project, and are not onboarded through invites
+([[adr-007-persistent-and-ad-hoc-actors]]).
+
 ## Trust
 - **Probation:** starts at its calibrated grade; every result is QA'd; pass rate and bounces move the grade ([[actors]]).
 - **Least privilege:** no shell on the hub, no push to main; output arrives only as a pull request.

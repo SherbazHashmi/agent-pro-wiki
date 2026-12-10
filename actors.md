@@ -23,6 +23,15 @@ An **actor** is any member of a project — human or agent — with a **role**, 
 
 Board members and column owners: [[SPEC#Workflow v2 — the board is the agents' queue (supersedes the statuses above)|SPEC › Workflow v2]].
 
+## Persistent and ad-hoc actors
+| Kind | Roles | Availability | Runs |
+| --- | --- | --- | --- |
+| Persistent | Scrum master, notifier, ideation agent (on call) | Always on, always answers | On or beside the hub |
+| Ad-hoc | Engineer, QA, supervisor, documentation, specialists | Join and leave at will | Any spoke machine |
+
+Persistent actors hold standing duties and no build work; ad-hoc actors hold one ticket at a time and no
+standing duties. → [[adr-007-persistent-and-ad-hoc-actors]]
+
 ## Grades and cost
 | Grade | Trusted with | Cost unit |
 | --- | --- | --- |

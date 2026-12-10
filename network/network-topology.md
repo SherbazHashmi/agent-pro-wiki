@@ -43,6 +43,11 @@ flowchart TB
 - Holds **no agent logic**: compute stays on the spokes ([[adr-001-board-is-state]]).
 - Single point of failure → backups, tested restore, warm replica ([[operations]], AB-67).
 
+## Persistent actors live at the hub
+The scrum master, notifier and on-call ideation agent run on or beside the hub as supervised services, so the
+project always has someone to talk to even when no spoke is online ([[adr-007-persistent-and-ad-hoc-actors]]).
+Ad-hoc development actors are the spokes.
+
 ## Spokes
 | Spoke | Connects as | Talks over |
 | --- | --- | --- |
