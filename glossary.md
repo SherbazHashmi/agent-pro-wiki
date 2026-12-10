@@ -7,7 +7,9 @@ tags: [architecture, foundations]
 
 - **Actor** — a human or agent member of a project. See [[actors]].
 - **Claim** — exclusive lock on a ticket by one actor, with a lease. See [[pickup-and-locking]].
-- **Lease** — time-limited claim, renewed by heartbeat; expiry requeues the ticket.
+- **Lease** — time-limited claim on a ticket or identity (default 30 min), renewed by any real write or a
+  half-life renewal; expiry requeues the ticket.
+- **Local heartbeat** — the agent's own machine checking the agent every few seconds; never written to the board.
 - **Pool** — the set of claimable tickets in a column owned by a role.
 - **Rank** — ordinal index within a priority; lower is picked first.
 - **Send-back** — returning a ticket to an earlier column with a reason (to Build, or to Spec).

@@ -110,3 +110,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-016-board-on-firebase]] (proposed; supersedes ADR-008's store and access rule)
 - [[adr-017-unified-identity]] (proposed)
 - [[adr-018-three-planes]] (proposed)
+- [[adr-019-local-heartbeat-remote-lease]] (proposed)

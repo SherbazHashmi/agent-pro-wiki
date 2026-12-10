@@ -68,7 +68,7 @@ projects/{p}/events/{id}        ticket, actor, node, epoch, kind, data, created 
   hub-and-spoke topology still holds ([[network-topology]]). Tailscale stays for operations and for nodes that
   share local resources, but is no longer required to reach the board.
 - **Persistent actors** (scrum master, notifier) run as functions, scheduled jobs or on a host, using an agent identity.
-- **Cost:** Cloud Functions needs the pay-as-you-go plan; Firestore free quotas are daily, so heartbeats are
+- **Cost:** Cloud Functions needs the pay-as-you-go plan; Firestore free quotas are daily, so heartbeats stay local ([[adr-019-local-heartbeat-remote-lease]]),
   batched and leases checked lazily (expired = `lease_until < now` at claim time) instead of written every few seconds.
 - **Data location:** ticket content is stored in the chosen Google Cloud region.
 - **Migration:** export SQLite → import into Firestore per project; the Python server is retired once the web

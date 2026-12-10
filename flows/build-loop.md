@@ -50,7 +50,8 @@ The actor reads, never guesses:
 | 3. Human | Supervisor can't resolve, budget cap hit, spec challenge, decision needed | Named human (owner/architect) | Decide ([[design-decisions]]), re-scope, or take the ticket |
 
 - Every escalation is a move with a reason and notifies the receiver ([[notifications]]).
-- Stuck is detected, not declared: phase unchanged for N minutes or heartbeats missing
+- Stuck is detected, not declared: the agent's local heartbeat sees no phase change for N minutes, or its
+  remote lease expires ([[adr-019-local-heartbeat-remote-lease]])
   ([[SPEC#Agent status memory (AB-73, extends AB-25/27/31)|SPEC › Agent status memory]]).
 - Paid tiers have budget caps; over budget the ticket waits for a human.
 - Cost of each level is recorded on the ticket ([[adr-004-cost-per-accepted-outcome]]).

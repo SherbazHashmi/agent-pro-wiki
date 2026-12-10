@@ -15,7 +15,8 @@ Three layers, all read without interrupting anyone.
 | Outcome | Is the team delivering? | Accepted features, escaped defects, bounces, cost per accepted feature |
 
 ## Agent status memory
-The runner publishes `{ticket, step, phase, file, tests, attempt, minutes, tokens, now}` every heartbeat;
+The runner keeps `{ticket, step, phase, file, tests, attempt, minutes, tokens, now}` locally and publishes it to
+the board when the phase changes ([[adr-019-local-heartbeat-remote-lease]]);
 read by `board status`, card badges, the ticket timeline, the scrum-master chat. Stalls raise an event and a
 notification. → [[SPEC#Agent status memory (AB-73, extends AB-25/27/31)|SPEC › Agent status memory]]
 

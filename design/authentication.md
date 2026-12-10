@@ -143,7 +143,7 @@ sequenceDiagram
   N->>F: auth.startSession({actorId, nodeId, nonce, timestamp, signature})
   F->>F: verify signature with stored public key; nonce unused, fresh; node not revoked; actor active
   F->>F: transaction on sessions/{actorId}: live lease held by another node? → 409 IDENTITY_IN_USE
-  F->>F: epoch += 1, nodeId, leaseUntil = now + 10 min
+  F->>F: epoch += 1, nodeId, leaseUntil = now + 30 min
   F->>A: revokeRefreshTokens(actorId)  (kills previous session's tokens)
   F->>A: createCustomToken(actorId, {kind:'agent', epoch, node})
   F-->>N: customToken, epoch, leaseUntil
@@ -152,7 +152,8 @@ sequenceDiagram
 ```
 - **Challenge endpoints are unauthenticated** but rate-limited per actor and per IP, and reveal nothing about
   whether an actor exists.
-- **Heartbeat:** `board.heartbeat` every 30–60 s (with status memory) extends `leaseUntil`; it fails with
+- **Heartbeat:** local only, on the agent's machine. The remote lease (default 30 min) is renewed by any real
+  write or by `board.renewLease` at half-life ([[adr-019-local-heartbeat-remote-lease]]); it fails with
   `STALE_EPOCH` if the session moved on.
 - **Token refresh:** the CLI exchanges the refresh token at the Secure Token API before the ID token expires.
   Refresh keeps the same `epoch` claim.

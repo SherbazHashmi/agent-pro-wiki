@@ -56,7 +56,7 @@ flowchart TB
 | **Wiki client** | Clones/pulls the project wiki, answers context queries pinned to a commit, proposes changes as PRs | [[ideation-to-knowledge-base]], AB-85 |
 | **Code client** | Clones the code repo, per-ticket worktree, push branch, open PR (short-lived GitHub App token) | [[build-loop]], AB-86 |
 | **Connectivity** | Checks outbound HTTPS to Firebase and GitHub (proxy aware); Tailscale only if the host opts in | [[adr-018-three-planes]] |
-| **Platform client** | One authenticated connection: heartbeat every 15–30 s (carries status memory), receives work offers and events, retries with backoff | [[adr-012-platform-and-project-layers]] |
+| **Platform client** | One authenticated connection: local heartbeat every few seconds; renews the remote lease about twice an hour and posts status on phase changes only ([[adr-019-local-heartbeat-remote-lease]]), receives work offers and events, retries with backoff | [[adr-012-platform-and-project-layers]] |
 | **Project manager** | Lists, joins (accepts a membership), leaves (releases claims first) projects; syncs each project's wiki | [[project-initialisation]] |
 | **Policy engine** | Decides which offers to accept; enforces host resource limits | see *Decision model* below |
 | **Work runner** | Per-ticket workspace (git worktree), runs the agent CLI/model, plan → build → test → PR, rollback on failure, exclusive local-model lock, run evidence | [[build-loop]], [[actor-runtime]] |
