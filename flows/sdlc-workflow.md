@@ -5,6 +5,10 @@ tags: [architecture, flow]
 
 # SDLC workflow
 
+**Step 0, project inception:** create the project → mint `<project>-wiki` and `<project>` repos from a
+blueprint, start the persistent actors ([[adr-009-project-wiki-and-code-repos]], [[projects]]). Specs land as
+PRs in the wiki repo; builds land as PRs in the code repo.
+
 ```mermaid
 flowchart LR
   BL[Backlog] --> SP[Spec<br/>architect] --> RD[Ready<br/>scrum master] --> BU[Build<br/>engineer] --> QA[QA<br/>qa-agent]

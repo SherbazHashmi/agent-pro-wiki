@@ -28,6 +28,9 @@ A versioned folder in the shared wiki:
 - **CI and merge queue:** test, lint, combined-build check before merge ([[operations]]).
 - **Agent machine:** worker + local model + Tailscale join ([[setup-scripts]]).
 
+A blueprint ships two **repo templates**: a wiki skeleton and a code skeleton, used to mint a new project's
+repos ([[adr-009-project-wiki-and-code-repos]]).
+
 ## Lifecycle
 1. **Candidate:** written after a project solves something well (by the documentation role or a human).
 2. **Accepted:** a named human approves it ([[design-decisions]]); its checks pass.

@@ -14,9 +14,9 @@ roadmap, while actors and blueprints can be shared across projects.
 | Part | Notes |
 | --- | --- |
 | Board | Its own tickets, columns/owners, queues, ticket keys (e.g. `AP-12`, `WEB-3`) |
-| Wiki | Its own specs, ADRs and docs; may link to shared pages and blueprints |
+| Wiki repo | `<project>-wiki`, minted at creation: specs, ADRs, docs ([[adr-009-project-wiki-and-code-repos]]) |
 | Team | Membership with a role and grade **per project**; one actor can be in many projects |
-| Repositories | One or more repos agents may branch and open PRs in |
+| Code repo | `<project>`, minted at creation; agents branch and open PRs, humans merge |
 | Budget | Token and human-hour caps; cost per accepted outcome reported per project |
 | Roadmap | Phases and epics (AB-69) |
 | Blueprints used | Which [[solution-blueprints]] (and versions) it was started from |
@@ -27,8 +27,9 @@ roadmap, while actors and blueprints can be shared across projects.
 - Projects can be archived; the archive keeps board, wiki and events for audit.
 
 ## Creating a project
-`board project create NAME --from-blueprint web-static-free` → board, wiki skeleton, default column owners, a
-scrum master, and starter tickets from the blueprint.
+`board project create NAME --from-blueprint web-static-free` (owner approves) → mints the wiki repo and code
+repo from the blueprint's templates, creates the board partition, default column owners, the persistent actors
+(scrum master, notifier) and starter tickets.
 
 ## Hub fit
 One hub serves many projects ([[network-topology]]); projects are partitions of the hub's state, not separate

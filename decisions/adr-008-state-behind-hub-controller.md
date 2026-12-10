@@ -57,6 +57,6 @@ could bypass it. One controller keeps one set of rules and one audit trail.
 
 ## Open questions
 - Is moving ticket and wiki content to Google Cloud acceptable for every project?
-- Wiki storage: stays in git (recommended), with only references in the store?
+- ~~Wiki storage~~ Decided: the wiki is a per-project git repo; the store holds only references ([[adr-009-project-wiki-and-code-repos]]).
 
 Related: [[pm-board]] · [[network-topology]] · [[adr-001-board-is-state]] · [[projects]]

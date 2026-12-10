@@ -7,7 +7,9 @@ status: planned (AB-8)
 
 # Wiki — the state of the knowledge
 
-**Responsibility:** specs, decisions, how-tos and worklogs, versioned in git as Markdown.
+**Responsibility:** specs, decisions, how-tos and worklogs, versioned in git as Markdown, in a **wiki repo
+per project** (`<project>-wiki`, an Obsidian vault) minted with the project ([[adr-009-project-wiki-and-code-repos]]).
+The board stores links and commit hashes, never page bodies.
 Separate from the [[pm-board]]: the board says *what is happening*, the wiki says *what is true and why*.
 
 ## Interfaces
