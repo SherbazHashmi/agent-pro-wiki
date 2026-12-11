@@ -65,11 +65,13 @@ Before touching anything:
 - [x] Draft pull request: https://github.com/SherbazHashmi/agent-pro/pull/12
 - [x] sherbaz approves the merge and the switch-over
 - [x] Merge PR 12 (PRs 10 and 11 are inside it). AB-42 to done
-- [ ] sherbaz stops the idle builder in their terminal: its folder `config/board` is about to move
-- [ ] In `~/dashboard`: `git fetch && git merge origin/main`. Leave its untracked files (`config/bin/board-tunnel`, `config/services/board-tunnel.json`, `agent-pro/`) alone
+- [x] sherbaz stops the idle builder in their terminal: its folder `config/board` is about to move
+- [x] In `~/dashboard`: `git fetch && git merge origin/main`. Leave its untracked files (`config/bin/board-tunnel`, `config/services/board-tunnel.json`, `agent-pro/`) alone
 - [x] `plans/switch-over.sh ~/dashboard`
 - [x] Check :3030 and the ngrok address: all tickets there, a wiki link opens. Undo: `~/dashboard/host/setup/macos/host-setup rollback`
-- [ ] Replace the old cards in `~/.config/dashboard/services/`: `agent-board.json`, `setup-agent-board.json` (back them up first; the old ones would reinstall the old board)
-- [ ] AB-155 to done. Restart agents: `host/bin/agent-team --repo ~/dashboard`, once sherbaz says so
+- [x] Replace the old cards in `~/.config/dashboard/services/`: `agent-board.json`, `setup-agent-board.json` (back them up first; the old ones would reinstall the old board)
+- [x] AB-155 to done
+- [ ] Restart agents: `host/bin/agent-team --repo ~/dashboard`, once sherbaz says so
 - [ ] Next: AB-160 (settings), then AB-136 (sign-in)
 - 2026-12-11 19:02: merged (f16e64b) and switched over from a separate worktree, because the builder in sherbaz's terminal was still running in `~/dashboard`. 160 tickets, all there; the public address still asks for a login.
+- The old Dashboard cards are in `~/Dashboard-Workspace/backups/dashboard-cards-2026-12-11/`. `~/dashboard` still has old generated files (`src-tauri/`, `node_modules/`, `dist/`): safe to delete with sherbaz's OK.
