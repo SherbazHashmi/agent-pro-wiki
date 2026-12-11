@@ -25,6 +25,8 @@ with only approvals from them.
 | 7 | [[knowledge-base]] | Agents read what was learned |
 | 8 | [[deploy]] | Merge → live (needs a decision) |
 
+Built: [[agents-at-work]] (how agents do tickets, and how you see them) · [[queue]] (one agent, many projects)
+
 ## Rules for tickets built by the local agent
 1. At most **one source file and its test file**. Two source files only if one change is a few lines.
 2. Prefer a **new small module** over adding to `db.py`, `server.py` or `app.js` (700–1200 lines;

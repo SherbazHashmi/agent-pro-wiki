@@ -18,6 +18,7 @@ Read this page, then the page your ticket names. Background: [[machine-lifecycle
 | [joining](joining.md), GitHub access | J10–J12 | AB-86 |
 | [joining](joining.md), removing | J13–J15 | AB-163 |
 | [check-in](check-in.md) | C1; C2–C3 | AB-161; AB-162 |
+| [queue](queue.md) | Q1–Q4 | |
 
 **How to use these pages.** Each call has a *State change* table: those rows change, and nothing else. If code and spec
 disagree, stop and ask on the ticket.
@@ -125,6 +126,8 @@ CREATE TABLE agents (
     CHECK (state IN ('off', 'idle', 'working', 'paused', 'error')),
   project TEXT, ticket TEXT,               -- what it last reported working on
   progress_at TEXT,                        -- when it last got something done
+  doing TEXT,                              -- what it last said it was doing
+  harness TEXT NOT NULL,                   -- aider or claude-code
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'removed')),
   created TEXT NOT NULL);
 
