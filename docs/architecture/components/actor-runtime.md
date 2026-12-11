@@ -26,7 +26,7 @@ per-step rollback. It is the prototype the worker generalises.
 Rules (free) → local model (free) → paid model only for supervision/review
 ([[build-loop#5. Hand over — escalation pathing|escalation pathing]], [[adr-004-cost-per-accepted-outcome]]).
 
-Source: [SPEC.md](../../../config/board/SPEC.md)
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md)
 
 ## Data ([[firestore-data-model]])
 | Reads | Writes |

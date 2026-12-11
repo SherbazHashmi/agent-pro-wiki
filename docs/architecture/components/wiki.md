@@ -23,9 +23,10 @@ Separate from the [[pm-board]]: the board says *what is happening*, the wiki say
 
 ## Open questions
 - Context versioning across a ticket's life: a spec that changes mid-build (AB-63).
-- Storage: `${WORKSPACE}/docs` for shared pages vs repo docs for code-adjacent specs.
+- Storage: this repo holds what was `docs/architecture` in the code repo. `${WORKSPACE}/docs` (specs, worklogs)
+  has not moved yet; SPEC.md stays with the code.
 
-Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]]
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md) · [[manifesto]]
 
 ## Data ([[firestore-data-model]])
 | Reads | Writes |

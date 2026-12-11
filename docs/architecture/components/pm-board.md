@@ -39,4 +39,4 @@ workflow logic and tests are ported to Cloud Functions (AB-94).
 AB-92 (Firebase epic: AB-93 rules, AB-94 functions, AB-95/96 identity, AB-97 web, AB-98 migration) · AB-5
 (Workflow v2) · AB-10 (move reasons) · AB-17 (blocked/dependencies).
 
-Source: [SPEC.md](../../../config/board/SPEC.md)
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md)

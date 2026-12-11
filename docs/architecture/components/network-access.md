@@ -18,7 +18,7 @@ status: tunnel built (AB-53); overlay and tokens planned
 - Never expose the board without auth: the tunnel refuses to start without a login.
 - Next: per-member tokens so identity is not a header anyone can set (AB-57).
 
-Source: [SPEC.md](../../../config/board/SPEC.md) · [[manifesto]] (Joining the swarm; Onboarding)
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md) · [[manifesto]] (Joining the swarm; Onboarding)
 Topology and design: [[network-topology]] · [[networking-tailscale]] · [[setup-scripts]]
 
 ## Data ([[firestore-data-model]])
