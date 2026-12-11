@@ -74,6 +74,11 @@ Hover 140ms. Enter: `ap-rise` (6px up + fade), `ap-pop` (scale .97), `ap-fade`. 
   (Dashboard page tabs): 2px-padded track, the selected segment gets `--hover` and a border.
 - **Top bar:** sticky, `--bg` at 80% with 16px blur, 1px bottom line. Brand: a small rotated square and
   the name at 15 to 16px/600. Phone: brand, then a 44px hamburger that opens the actions as a sheet below.
+  Order on desktop: brand · nav (text) · the one primary action (Create) · account. Only one white button.
+- **Account menu:** the last item in the top bar: avatar (initials, mono, 26px circle) plus name on desktop,
+  avatar alone on phones. Opens a glass menu: name and `@login`, the person's own pages, then a divider and
+  **Sign out** in `--danger`. Account actions never sit loose in the bar. Signed out, the same slot holds a
+  secondary "Sign in" button. Things waiting on the person (Approvals) stay in the bar with an amber dot.
 - **Panels and dialogs:** phone = full screen (ticket) or bottom sheet (create); desktop = 480px side
   sheet or 420px centred dialog. Glass background, `--pop-shadow`, `--scrim` with 10px blur behind.
 - **Empty state:** dotted grid (`radial-gradient` 1px dots, 16px) inside a `--line` box, centred text.
