@@ -26,9 +26,12 @@ Caller: M, every 30 seconds, with the agent on or off. Under 1 KB unless it incl
 
 → `200`
 ```json
-{"send_report": false, "orders": [{"seq": 13, "agent_id": "agt_…", "want": "off"}], "requests_changed": ["jrq_…"]}
+{"send_report": false, "orders": [{"seq": 13, "agent_id": "agt_…", "want": "off"}], "requests_changed": ["jrq_…"],
+ "agents": [{"id": "agt_…", "handle": "ada", "name": "Ada", "harness": "aider", "model": "org/Model-30B"}]}
 ```
 `requests_changed`: this machine's agents' join requests decided in the last hour.
+`agents`: this machine's agents as the host has them. The machine adds new ones (off), drops removed ones, and uses a new
+model from the next ticket. With `remote_orders` off it only drops.
 
 | State change | |
 | --- | --- |
@@ -41,6 +44,8 @@ Caller: M, every 30 seconds, with the agent on or off. Under 1 KB unless it incl
 
 The report: `{"version": "…", "memory_gb": 64, "checks": [{"check": "model", "state": "ok|missing|broken", "fix": "…"}]}`.
 Checks: `git`, `harness`, `model` (a real reply, not just a running server), `github`, `tailscale`, `disk`. At most 16 KB.
+`harnesses` in it says what can run here: `{"aider": {"state": "ok", "fix": "", "models": ["org/Model-30B"]}}`. For Aider,
+that is the models downloaded for the local model server.
 
 ## What the board shows
 Worked out when asked, never stored. First match wins.

@@ -33,6 +33,12 @@ and wiki, and its own token.
 7. **Write it up** in this wiki: `docs/worklog/AB-n.md`. Design work adds `docs/design/AB-n.md` to the code
    and links it on the ticket.
 
+## Choosing the model
+Each machine reports the harnesses and models it really has; the web and the Dashboard offer only those. A change starts
+with the agent's next ticket: Aider names its model in every request, and the MLX server loads it (dropping the last one,
+so anything else using that server waits while it loads again). Each time a model works on a ticket, the ticket records
+it (`POST /api/tickets/{id}/models`) and shows it under **Models used**.
+
 ## Being seen
 Every 30 seconds the machine [checks in](api/check-in.md): each agent's state, ticket and what it is doing ("running
 the tests for AB-12"). The project's team page, *My machines*, `agentpro team` and the Dashboard all show it. Teams see

@@ -6,7 +6,8 @@ Updated 2026-12-11. For whoever carries on.
 | --- | --- |
 | [PR 14](https://github.com/SherbazHashmi/agent-pro/pull/14) `board-fixes`: scorecard error, team, links | Merged 2026-12-11; live |
 | [PR 15](https://github.com/SherbazHashmi/agent-pro/pull/15) `sign-in`: everything else (includes 14) | Merged 2026-12-11; live |
-| [PR 16](https://github.com/SherbazHashmi/agent-pro/pull/16): `ONBOARDING.md` for new machines | Waiting for review and merge |
+| [PR 16](https://github.com/SherbazHashmi/agent-pro/pull/16): `ONBOARDING.md` for new machines | Merged 2026-12-11 |
+| [PR 17](https://github.com/SherbazHashmi/agent-pro/pull/17): agents from the web and the Dashboard; models | Waiting for review and merge. Then `host-install`, and `make install` for the Dashboard app |
 
 Specs: [API](../docs/architecture/build/api/README.md), [queues](../docs/architecture/build/api/queue.md),
 [agents at work](../docs/architecture/build/agents-at-work.md).

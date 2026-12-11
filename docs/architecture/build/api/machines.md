@@ -14,6 +14,7 @@ Shared rules, tables and caller letters: [README](README.md). A machine is creat
 Caller: P or M. Your machines and their agents. `shows` is worked out as in [check-in](check-in.md#what-the-board-shows).
 ```json
 [{"id": "mch_…", "name": "MacBook", "system": "macos", "last_seen": "…", "shows": "online",
+  "harnesses": [{"name": "aider", "runs": "local", "state": "ok", "fix": "", "models": ["qwen3.6-27b"]}],
   "problems": [{"check": "model", "state": "broken", "fix": "Restart the model server"}],
   "agents": [{"id": "agt_…", "handle": "priya", "name": "Priya", "model": "qwen3.6-27b", "grade": "standard",
               "shows": "working", "ticket": "AB-160", "order": null,
@@ -42,8 +43,18 @@ Caller: M (it goes on that machine). `{"handle": "priya", "name": "Priya", "mode
 | Yours, on another machine | `409 agent_elsewhere`: "Use move to bring it here" |
 | Anyone else's, or removed | `409 handle_taken` |
 
+## M4b. `POST /api/v1/machines/{id}/agents` — add an agent from the web or the Dashboard
+Caller: P or M; the machine is yours. `{"name": "Ada", "harness": "aider", "model": "org/Model-30B", "grade": null}` → `201`
+the agent. It starts off, and the machine hears of it at its next [check-in](check-in.md).
+
+- Only a harness and model the machine's last report lists; else `400`. No report yet: `409 machine_unknown`.
+- Its handle is made from its name. If a board you own already has an agent member by that name, it takes that handle.
+
 ## M5. `PATCH /api/v1/agents/{id}`
-Caller: P or M, yours. Any of `name`, `model`, `grade`. The handle can't change. State change: those columns.
+Caller: P or M, yours. Any of `name`, `harness`, `model`, `grade`. The handle can't change. State change: those columns.
+
+A new harness or model must be one the machine has, as in M4b. It is used from the agent's next ticket. The grade follows
+the model unless someone chose it.
 
 ## M6. `POST /api/v1/agents/{id}/move` — bring an agent to this machine
 Caller: M, yours. `200` the agent. Already here: `200`, unchanged.
