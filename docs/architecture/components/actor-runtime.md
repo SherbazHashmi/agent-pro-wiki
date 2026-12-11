@@ -19,14 +19,14 @@ report, move or send back.
 - The runner, not the model, publishes status ([[observability]], AB-73) and run evidence (AB-63).
 
 ## Today
-`config/bin/local-coder-queue`: a queue of step files run by a local model, with a watchdog, test gate and
+`runner/agent/bin/local-coder-queue`: a queue of step files run by a local model, with a watchdog, test gate and
 per-step rollback. It is the prototype the worker generalises.
 
 ## Cost tiers
 Rules (free) → local model (free) → paid model only for supervision/review
 ([[build-loop#5. Hand over — escalation pathing|escalation pathing]], [[adr-004-cost-per-accepted-outcome]]).
 
-Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md)
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md)
 
 ## Data ([[firestore-data-model]])
 | Reads | Writes |

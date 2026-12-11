@@ -31,7 +31,7 @@ with only approvals from them.
    edits to them are where it fails).
 3. The ticket says what to build; the sheet gives the contract. No "see the parent ticket".
 4. First line `Extends: <files>`, second line `Read: <sheet path>`.
-5. Anything in `config/bin/`, security or credentials is a **[lead]** ticket.
+5. Anything in `runner/dashboard/config/bin/`, security or credentials is a **[lead]** ticket.
 
 ## Later
 The Firebase board ([[firestore-data-model]], [[authentication]]) is designed but not split: it needs

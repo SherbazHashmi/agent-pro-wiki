@@ -51,4 +51,4 @@ standing duties. → [[adr-007-persistent-and-ad-hoc-actors]]
 
 Open: grade per skill (capability profiles) was considered and **not adopted** for now.
 
-Sources: [[manifesto]] (Roles; Actor grades and cost) · [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md)
+Sources: [[manifesto]] (Roles; Actor grades and cost) · [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md)

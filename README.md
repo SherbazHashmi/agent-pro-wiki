@@ -7,5 +7,5 @@ Open this folder as an Obsidian vault.
 - [Build sheets](docs/architecture/build/README.md): the short pages the build agent works from
 - [kb/project.md](kb/project.md): the one page every agent gets
 
-The build contract, [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md),
+The build contract, [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md),
 stays in the code repo, so `[[SPEC]]` links don't open here.

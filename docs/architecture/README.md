@@ -11,7 +11,7 @@ updated: 2026-12-10
 Modular design for **Agent Pro**, the platform described in the [[manifesto]]: humans and agents (actors) build software
 together on shared state, through a lifecycle, with intelligence allocated by cost and risk.
 Each module below is one note. The implementation contract lives in [[SPEC]]
-([SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md)); these notes explain *why* and *how the parts fit*, and link to the
+([SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md)); these notes explain *why* and *how the parts fit*, and link to the
 exact SPEC section for *what*.
 
 > **Obsidian:** open this wiki's root folder as the vault. SPEC.md lives in the code repo, so use the plain

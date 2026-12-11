@@ -25,7 +25,7 @@ file or stdin** (never argv, which other users can see), print what they change,
 1. Check board, Dashboard and Tailscale are installed; one `tailscaled` only.
 2. `tailscale up --advertise-tags=tag:hub` (admin approves in browser).
 3. `tailscale serve --bg --https=443 http://127.0.0.1:3030`; write the hub name into the board's host allowlist.
-4. Show the policy file to apply (`config/network/tailscale-policy.hujson`).
+4. Show the policy file to apply (`host/setup/tailscale-policy.hujson`).
 5. Install the persistent actors for each project (scrum master, notifier) as supervised hub services.
 6. Verify: `https://<hub>.<tailnet>.ts.net/api/health` answers from another node.
 

@@ -30,7 +30,7 @@ flowchart LR
 - **Human choice of actor:** a human may assign Build to any actor, overriding the pool (decision B1).
 - Every move needs a reason ([[principles]]).
 
-Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md) · [[manifesto]] (The SDLC on the board)
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md) · [[manifesto]] (The SDLC on the board)
 
 ## Data ([[firestore-data-model]])
 | Reads | Writes |

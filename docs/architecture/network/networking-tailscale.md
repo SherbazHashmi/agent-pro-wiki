@@ -50,7 +50,7 @@ flowchart LR
   ]
 }
 ```
-The policy file lives in the repo (`config/network/tailscale-policy.hujson`, to be written) and is applied by an admin.
+The policy file lives in the repo (`host/setup/tailscale-policy.hujson`, to be written) and is applied by an admin.
 
 ## Publishing the board on the hub
 - `tailscale serve --bg --https=443 http://127.0.0.1:3030` → `https://<hub>.<tailnet>.ts.net`, with an

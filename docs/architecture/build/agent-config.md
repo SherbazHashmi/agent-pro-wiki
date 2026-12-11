@@ -5,7 +5,7 @@ tags: [architecture, build]
 
 # An agent is a config file
 
-`config/board/agents/<name>.json`. Adding an agent means adding a file, not code.
+`runner/agent/agents/<name>.json`. Adding an agent means adding a file, not code.
 
 ```json
 {

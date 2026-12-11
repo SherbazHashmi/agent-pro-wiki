@@ -22,4 +22,4 @@ tags: [architecture, foundations]
    routing, leases).
 10. **Idempotent and replayable.** Every write can be retried safely; state can be rebuilt from events.
 
-Sources: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md) · [[manifesto]]
+Sources: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md) · [[manifesto]]

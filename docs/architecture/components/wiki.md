@@ -26,7 +26,7 @@ Separate from the [[pm-board]]: the board says *what is happening*, the wiki say
 - Storage: this repo holds what was `docs/architecture` in the code repo. `${WORKSPACE}/docs` (specs, worklogs)
   has not moved yet; SPEC.md stays with the code.
 
-Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/config/board/SPEC.md) · [[manifesto]]
+Source: [SPEC.md](https://github.com/SherbazHashmi/agent-pro/blob/main/host/board/SPEC.md) · [[manifesto]]
 
 ## Data ([[firestore-data-model]])
 | Reads | Writes |

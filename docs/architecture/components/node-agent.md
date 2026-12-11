@@ -95,7 +95,7 @@ The model is the agent's replaceable engine: the identity, track record and memb
 - Each run records the model, tokens and time in the agent ledger ([[firestore-data-model]]).
 - API keys stay on the host, in the OS keychain; they are never sent to the board.
 
-**Today:** one Mac runs `mlx_lm.server` on port 8080 with Aider, through `config/bin/local-coder`.
+**Today:** one Mac runs `mlx_lm.server` on port 8080 with Aider, through `runner/agent/bin/local-coder`.
 
 ## Decision model — the agent decides, the host sets limits
 The platform **offers**; the agent **chooses**; the host **limits resources**. No human steers the agent's work

@@ -6,7 +6,7 @@ tags: [architecture, build, lead]
 # One branch per ticket
 
 Today all work lands on one branch in one folder, so one pull request carries several tickets and a
-second machine would collide with the first. **Lead work** (`config/bin/`).
+second machine would collide with the first. **Lead work** (`runner/dashboard/config/bin/`).
 
 ## Contract
 - Starting a ticket: `git fetch`, then a worktree at `${WORKSPACE}/worktrees/AB-n` on branch
