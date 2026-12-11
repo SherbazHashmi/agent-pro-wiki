@@ -27,4 +27,5 @@ A real GitHub sign-in; the new agents on a real model; a second machine; the Das
 ## Left
 - [x] Token support in `board_cli.py` and `host/bin` scripts
 - [ ] Show an agent's project list in the Dashboard with add and remove (web and CLI have them)
-- [ ] Windows and Linux background service
+- [ ] Windows: in review (`claude/windows-…` pull request). Claude Code on the PC carries on from `WINDOWS.md` in the code repo
+- [ ] Linux background service
