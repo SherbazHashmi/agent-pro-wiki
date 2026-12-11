@@ -20,12 +20,12 @@ A real GitHub sign-in; the new agents on a real model; a second machine; the Das
 2. ~~Set `BOARD_OWNER_GITHUB` and `BOARD_PUBLIC_URLS`~~ (done); press *Create GitHub App*.
 3. Sherbaz signs in, then `agentpro init` on the host Mac and adds agents; they join seats: scrum-master-1,
    builder-1, qa-1, supervisor-1.
-4. `BOARD_REQUIRE_SIGN_IN=1`. For the older scripts (`host/bin`, `board_cli.py`) also set, in their LaunchAgent,
+4. ~~`BOARD_REQUIRE_SIGN_IN=1`.~~ Done 2026-12-11, with Tailscale sharing (tailnet only; undo: `tailscale serve --https=443 off`). For the older scripts (`host/bin`, `board_cli.py`) also set, in their LaunchAgent,
    `BOARD_PROJECT=agent-pro` and `BOARD_TOKEN_COMMAND="<checkout>/runner/agent/bin/agentpro token agent-pro"`.
 5. Agents stay off until Sherbaz says.
 
 ## Left
 - [x] Token support in `board_cli.py` and `host/bin` scripts
 - [ ] Show an agent's project list in the Dashboard with add and remove (web and CLI have them)
-- [ ] Windows: in review (`claude/windows-…` pull request). Claude Code on the PC carries on from `WINDOWS.md` in the code repo
+- [ ] Windows: merged (pull request 18), not yet tried on a real PC. Claude Code on the PC carries on from `WINDOWS.md` in the code repo
 - [ ] Linux background service
