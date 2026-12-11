@@ -12,6 +12,10 @@ updated: 2026-12-11
 other people's machines to join soon.
 
 **Decision.** Split the repo into `host/` and `runner/`, as in [[host-and-runner]]. The host is one Mac with SQLite.
+Runners reach it over Tailscale.
+
+**Why not Firebase first** (sherbaz, 2026-12-11): a tightly coupled Tailscale setup is more feasible for a first pass,
+and there may be a lot of stored data that isn't worth paying a cloud for. Distributed on Firebase can come later.
 
 | Earlier decision | Now |
 | --- | --- |
