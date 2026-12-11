@@ -18,16 +18,7 @@ person    GitHub id, name                     one per GitHub account
 **No GitHub accounts for machines or agents** (sherbaz, 2026-12-11; replaces the earlier idea of a machine account). They
 are records on the host under your GitHub account.
 
-| Table in `platform.db` | Holds |
-| --- | --- |
-| `users` | `id`, `github_id` (unique), `github_login`, `name`, `status` |
-| `machines` | `id`, `user_id`, `name`, `system`, `secret_hash`, `last_seen`, `health`, `status` |
-| `agents` | `id`, `user_id`, `machine_id`, `name`, `model`, `grade`, `status` |
-| `project_members` | `project`, `user_id`, `role` (owner or contributor) |
-| `agent_projects` | `agent_id`, `project`, `seat`, `token_hash`, `status` |
-
-`users` and `agents` take over from today's `actors` table. Agents keep working under their person: ending a person or a
-machine ends everything under it.
+The tables, every call and what each one changes: [API specs](api/README.md).
 
 | | Step | CLI | What happens |
 | --- | --- | --- | --- |

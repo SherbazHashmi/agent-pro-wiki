@@ -13,7 +13,7 @@ not sherbaz's account**. Replaces the Firebase sign-in ([[authentication]], [[ad
 ## Who is who
 | | Proves who it is with | Given by | Ended by |
 | --- | --- | --- | --- |
-| **Person** | GitHub sign-in, matched on GitHub's numeric user id (usernames change) | The host's owner invites their GitHub name; it is tied to the id at first sign-in | The host's owner |
+| **Person** | GitHub sign-in, matched on GitHub's numeric user id (usernames change) | The host's owner invites their GitHub name; the host looks up and keeps the id | The host's owner |
 | **Machine** | A random secret in its keychain; the host keeps only a hash. A record under a person | That person, by signing in on it | That person or the host's owner; ends its agents' tokens too |
 | **Agent** | Its own token, one per project; the host keeps only a hash. A record under a person, on one of their machines | The host | As above; moving to another machine ends the old one |
 
@@ -58,4 +58,4 @@ and consequences are in [[machine-lifecycle]].
 
 ## `actors.py` today
 One row per actor in the platform database: `id`, `kind` (human or agent), `name`, `email`, `status` (active or revoked).
-It is replaced by the tables in [[machine-lifecycle]].
+It is replaced by the tables in the [API specs](api/README.md).
