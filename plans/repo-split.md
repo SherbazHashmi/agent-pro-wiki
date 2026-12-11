@@ -40,32 +40,35 @@ Before touching anything:
 - [x] Vision written down and checked against every request: `host-and-runner.md`, ADR-021
 - [x] Old pages that disagree are marked
 
-### 2. Split the code (branch `repo-split`, from `agent-board`)
+### 2. Split the code (branch `repo-split`, draft PR 12; includes PR 10 and PR 11)
 - [x] Baseline before moving anything: 437 Python tests pass
-- [x] Merge branch `wiki-repo` in (PR 10)
-- [x] `git mv` everything in the table, history kept
-- [ ] Fix every path: Makefile, Rust config embedding, scripts, service cards, docs
-- [x] Host tests, runner tests and cross-side tests all pass; 445 = 437 + 8 new
-- [x] Check added: neither side imports the other
+- [x] Everything moved with history, every path fixed
+- [x] 445 tests pass from a fresh clone (437 + 8 new), plus the app's own
+- [x] Test that neither side imports the other
 
 ### 3. Setup scripts
-- [ ] `host/setup/macos`: install, update, uninstall the board; never touches existing data
-- [ ] `runner/setup/macos` builds the Dashboard; `linux` and `windows` stop with "not supported yet"
-- [ ] Tested: host from a clean home folder on another port; Linux scripts in a clean container; Windows script parses
-- [ ] `Dashboard.app` builds and its seeded config loads without errors
+- [x] `host/setup/macos/host-setup`: install, update, rollback, uninstall; tested in a clean home folder
+- [x] `runner/setup/macos` builds the app and checks a Mac is ready; Linux and Windows stop with "not supported yet"
+- [x] `Dashboard.app` builds and loads its default config
+- [ ] Linux and Windows placeholders run in clean containers. Docker hung behind a macOS pop-up; waiting for sherbaz
 
 ### 4. Agent Pro as its own project
-- [ ] Board data in `projects/agent-pro/board`, next to `wiki` and `code`; the project record points at all three
-- [ ] The board opens wiki pages linked from tickets
-- [ ] Tested on a copy of the database first
+- [x] Tickets' docs links open the project's wiki
+- [x] [switch-over.sh](switch-over.sh) moves the board into `projects/agent-pro/board`; rehearsed on a copy of the real
+      tickets, with and without a failure
 
 ### 5. Cleanse the tickets
-- [ ] Open tickets' file paths point at `host/…`, `runner/…` or the wiki
-- [ ] Tickets replaced by newer ones are marked as such
+- [x] 33 ticket texts repointed
+- [x] Closed as built or replaced: AB-6, 7, 9, 10, 11, 12, 52, 58. Firebase tickets (AB-92 to 98, 100, 101) set to low
 
-### 6. Switch over
-- [ ] Draft pull request open
-- [ ] Live board moved to the new code and data; checked on :3030 and ngrok; rollback steps written here
-- [ ] sherbaz approves the merge; agents restarted from the new paths
-
-## Notes
+### 6. Switch over: needs sherbaz's yes
+- [x] Draft pull request: https://github.com/SherbazHashmi/agent-pro/pull/12
+- [ ] sherbaz approves the merge and the switch-over
+- [ ] Merge PR 12 (PRs 10 and 11 are inside it). AB-42 to done
+- [ ] sherbaz stops the idle builder in their terminal: its folder `config/board` is about to move
+- [ ] In `~/dashboard`: `git fetch && git merge origin/main`. Leave its untracked files (`config/bin/board-tunnel`, `config/services/board-tunnel.json`, `agent-pro/`) alone
+- [ ] `plans/switch-over.sh ~/dashboard`
+- [ ] Check :3030 and the ngrok address: all tickets there, a wiki link opens. Undo: `~/dashboard/host/setup/macos/host-setup rollback`
+- [ ] Replace the old cards in `~/.config/dashboard/services/`: `agent-board.json`, `setup-agent-board.json` (back them up first; the old ones would reinstall the old board)
+- [ ] AB-155 to done. Restart agents: `host/bin/agent-team --repo ~/dashboard`, once sherbaz says so
+- [ ] Next: AB-160 (settings), then AB-136 (sign-in)
