@@ -43,10 +43,10 @@ Before touching anything:
 ### 2. Split the code (branch `repo-split`, from `agent-board`)
 - [x] Baseline before moving anything: 437 Python tests pass
 - [x] Merge branch `wiki-repo` in (PR 10)
-- [ ] `git mv` everything in the table, history kept
+- [x] `git mv` everything in the table, history kept
 - [ ] Fix every path: Makefile, Rust config embedding, scripts, service cards, docs
-- [ ] Host tests, runner tests and cross-side tests all pass; the total matches the baseline
-- [ ] Check added: neither side imports the other
+- [x] Host tests, runner tests and cross-side tests all pass; 445 = 437 + 8 new
+- [x] Check added: neither side imports the other
 
 ### 3. Setup scripts
 - [ ] `host/setup/macos`: install, update, uninstall the board; never touches existing data
