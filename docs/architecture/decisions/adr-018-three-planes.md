@@ -7,6 +7,8 @@ status: proposed
 
 # ADR-018: Three planes — knowledge, control, compute
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Context.** The architecture had grown into many components and stores. Two observations simplify it:
 all shared state now lives in hosted services (board in Firebase, wiki and code on GitHub), and nodes only ever
 call out to them. Nothing needs to reach a node, so the network no longer has to be private or peer-to-peer.

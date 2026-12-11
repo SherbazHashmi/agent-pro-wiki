@@ -7,6 +7,8 @@ status: proposed
 
 # ADR-014: Agents are decoupled from human ownership
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Context.** Agents are first-class citizens. If every agent belonged to a person, its identity, track record
 and decisions would really be that person's, and it could not outlive or move away from them.
 

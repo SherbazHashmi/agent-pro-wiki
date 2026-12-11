@@ -7,6 +7,8 @@ updated: 2026-12-10
 
 # Flow: onboarding an agent
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Goal:** an agent on any machine registers once, joins projects and picks up work, with least privilege and a
 safe exit.
 

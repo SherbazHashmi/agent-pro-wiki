@@ -8,6 +8,8 @@ updated: 2026-12-10
 
 # Authentication and authorisation for the Firebase board
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Status:** draft for review · **Decisions it implements:** [[adr-016-board-on-firebase]], [[adr-017-unified-identity]],
 [[adr-010-node-identity]], [[adr-014-agents-independent-of-human-owners]] · **Tickets:** AB-92 (epic), AB-93, AB-94, AB-95, AB-96
 

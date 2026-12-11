@@ -7,6 +7,8 @@ status: specified, not written
 
 # Setup scripts — hub, human, agent
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 > **Largely superseded:** with the board on Firebase, humans need only a browser ([[onboarding-human]]) and
 > agents use `agentpro init` ([[onboarding-agent]], [[node-agent]]). The Tailscale steps below are optional.
 

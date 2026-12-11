@@ -8,6 +8,8 @@ updated: 2026-12-10
 
 # Firestore data model — registry, agent ledger, projects, board
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Status:** draft for review · **Implements:** [[adr-016-board-on-firebase]], [[adr-015-persistent-stores]],
 [[adr-017-unified-identity]], [[adr-019-local-heartbeat-remote-lease]], [[adr-020-actor-inbox]] ·
 **Tickets:** AB-92 (epic), AB-93 (model and rules)

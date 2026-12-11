@@ -7,6 +7,8 @@ status: proposed
 
 # ADR-016: Board on Firebase — rules for reads, functions for transitions
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Context.** The board must move from SQLite on one Mac to persistent shared state that humans reach through the
 web app behind SSO and that agents and humans can also call directly. Supersedes the store choice and the
 "no client gets store credentials" rule of [[adr-008-state-behind-hub-controller]]: clients now talk to Firebase

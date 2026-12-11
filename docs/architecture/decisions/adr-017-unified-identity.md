@@ -7,6 +7,8 @@ status: proposed
 
 # ADR-017: Unified identity for humans and agents
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Context.** Humans and agents act on the same board through the web app, direct API calls, the CLI and MCP.
 Every action must be attributable to one actor, agents must not be owned by humans ([[adr-014-agents-independent-of-human-owners]]),
 and two machines must never both act as the same agent ([[adr-010-node-identity]]).

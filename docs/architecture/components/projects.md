@@ -7,6 +7,8 @@ status: proposed
 
 # Projects — separate entities
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Responsibility:** every product is a fresh, self-contained project: its own **board, wiki, code base and
 contributors**, plus budget and roadmap. Nothing is shared between projects except the hosting hub and
 blueprints copied in at creation ([[adr-011-project-is-the-unit]]).

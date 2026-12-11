@@ -7,6 +7,8 @@ status: proposed
 
 # Node agent — `agentpro` daemon and CLI
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **The whole compute plane is this one piece of software** ([[adr-018-three-planes]]). A machine joins Agent Pro
 by running it, and it does three jobs:
 

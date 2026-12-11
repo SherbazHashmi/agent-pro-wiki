@@ -6,6 +6,8 @@ tags: [architecture, foundations]
 
 # Actors
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 An **actor** is any member of a project — human or agent — with a **role**, a **specialisation** and a
 **grade**. Agents and humans follow the same rules and both have a cost.
 

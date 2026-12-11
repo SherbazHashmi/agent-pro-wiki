@@ -19,6 +19,8 @@ exact SPEC section for *what*.
 
 ![The swarm](assets/swarm-circle.svg)
 
+> **Start with [[host-and-runner]]**: what Agent Pro is now. It wins where an older page disagrees.
+
 ## Planes
 Agent Pro is three planes ([[adr-018-three-planes]]):
 - **Knowledge plane:** task state (board), wiki, code, blueprints.
@@ -118,3 +120,4 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[adr-018-three-planes]] (proposed)
 - [[adr-019-local-heartbeat-remote-lease]] (proposed)
 - [[adr-020-actor-inbox]] (proposed)
+- [[adr-021-host-and-runner]]

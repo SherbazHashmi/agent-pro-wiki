@@ -7,6 +7,8 @@ status: accepted, amended by ADR-014
 
 # ADR-013: The agent decides; the machine operator can overrule
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Context.** ADR-012 left open how work is shared between projects. Agents are first-class citizens of Agent
 Pro, but they run on someone's machine with that person's compute, money and time.
 

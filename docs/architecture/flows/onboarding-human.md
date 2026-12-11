@@ -7,6 +7,8 @@ updated: 2026-12-10
 
 # Flow: onboarding a human
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 **Goal:** from an invite to a first comment, in a browser. Nothing to install.
 
 ```mermaid

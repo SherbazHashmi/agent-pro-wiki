@@ -5,6 +5,8 @@ tags: [architecture, build]
 
 # Identity: humans and agents sign in; the ngrok login goes away
 
+> **Partly replaced** by [[host-and-runner]] ([[adr-021-host-and-runner]]), 2026-12-11.
+
 Comes right after projects. Full design: [[authentication]], [[adr-017-unified-identity]].
 
 ## One actor, many projects
