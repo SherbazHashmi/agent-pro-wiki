@@ -15,8 +15,8 @@ Before touching anything:
 - Work in a separate worktree, never in `~/dashboard`: agents commit there.
 - Check nothing is running: `pgrep -fl "local-coder-queue|scrum-master-pilot|advanced-ai-agent"`. A
   `local-coder-queue` with an empty queue belongs to sherbaz's own terminal: leave it. Put nothing in its queue.
-- The live board runs from `~/.config/dashboard/board` (old code, port 3030), database
-  `~/Dashboard-Workspace/board/agent-board`. Back it up before any change (`sqlite3 … ".backup …"`).
+- The live board runs from `~/Library/Application Support/agent-pro/host/current` (port 3030), database
+  `~/Dashboard-Workspace/projects/agent-pro/board`. Back it up before any change (`sqlite3 … ".backup …"`).
 - Ask sherbaz before: merging a pull request, deleting anything, or sending anything public.
 
 ## What moves where
@@ -63,12 +63,13 @@ Before touching anything:
 
 ### 6. Switch over: needs sherbaz's yes
 - [x] Draft pull request: https://github.com/SherbazHashmi/agent-pro/pull/12
-- [ ] sherbaz approves the merge and the switch-over
-- [ ] Merge PR 12 (PRs 10 and 11 are inside it). AB-42 to done
+- [x] sherbaz approves the merge and the switch-over
+- [x] Merge PR 12 (PRs 10 and 11 are inside it). AB-42 to done
 - [ ] sherbaz stops the idle builder in their terminal: its folder `config/board` is about to move
 - [ ] In `~/dashboard`: `git fetch && git merge origin/main`. Leave its untracked files (`config/bin/board-tunnel`, `config/services/board-tunnel.json`, `agent-pro/`) alone
-- [ ] `plans/switch-over.sh ~/dashboard`
-- [ ] Check :3030 and the ngrok address: all tickets there, a wiki link opens. Undo: `~/dashboard/host/setup/macos/host-setup rollback`
+- [x] `plans/switch-over.sh ~/dashboard`
+- [x] Check :3030 and the ngrok address: all tickets there, a wiki link opens. Undo: `~/dashboard/host/setup/macos/host-setup rollback`
 - [ ] Replace the old cards in `~/.config/dashboard/services/`: `agent-board.json`, `setup-agent-board.json` (back them up first; the old ones would reinstall the old board)
 - [ ] AB-155 to done. Restart agents: `host/bin/agent-team --repo ~/dashboard`, once sherbaz says so
 - [ ] Next: AB-160 (settings), then AB-136 (sign-in)
+- 2026-12-11 19:02: merged (f16e64b) and switched over from a separate worktree, because the builder in sherbaz's terminal was still running in `~/dashboard`. 160 tickets, all there; the public address still asks for a login.
