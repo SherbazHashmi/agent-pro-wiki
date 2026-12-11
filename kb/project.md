@@ -1,9 +1,45 @@
 # Agent Pro
 Tags: agent-pro, project
 
-Agent Pro is tooling for building software with people and agents together: a task board, a wiki and a code
-repo per project, and local or remote agents that pick up tickets.
+Every agent gets this page before every ticket in this project. Keep it under 4,000 characters and true.
 
-- Code: https://github.com/SherbazHashmi/agent-pro
+Agent Pro is tooling for building software with people and agents together: a task board, a wiki and a code repo per
+project, and local or remote agents that pick up tickets.
+
+- Code: https://github.com/SherbazHashmi/agent-pro (its `AGENTS.md` has the code rules)
 - Design and decisions: `docs/architecture/` in this wiki
 - Build contract: `host/board/SPEC.md` in the code repo
+
+## Build state
+As of 2026-12-11. Whoever merges or installs updates this.
+
+| | State |
+| --- | --- |
+| `main` | Has PR 14: board error fixes, team list, project links |
+| Live board | Older: release `f16e64b`. PR 14 is **not live yet** |
+| PR 15 | Sign-in, machines, agents, project queues. In review; see `plans/sign-in.md` |
+
+**A merge doesn't change the live board.** It is a copy, updated only by this, on the host Mac:
+
+    make -C ~/dashboard host-install
+
+- **Only a person, or an agent a person asked, runs it.** It restarts everyone's board. Other machines never need it.
+- It installs whatever is in `~/dashboard`, so bring that up to date with `main` first.
+- It backs up the tickets, and puts the old version back if the new one doesn't answer. To undo it later:
+  `make -C ~/dashboard host-rollback`.
+- To see what is live: `readlink ~/"Library/Application Support/agent-pro/host/current"` (ends in the commit).
+
+## How to contribute
+1. **Read** the ticket, its comments and its linked pages, and the code's `AGENTS.md`.
+2. **Comment your plan** on the ticket before starting, and comment as you go. Unclear or risky? Ask there early.
+3. **Work on a branch**, keep the change small, and add tests. `make test` and `make check` must pass.
+4. **Open a draft pull request** and hand the ticket to QA. If you're stuck, say what you tried.
+5. **Write it up** in `docs/worklog/AB-<n>.md` here. If the design changed, update its page too.
+
+## Rules
+- Only a person merges. Never push to the code repo's `main`.
+- Never weaken or delete a test to make it pass.
+- No secrets in code, tickets or this wiki. The code repo is public.
+- `host/` and `runner/` never import each other.
+- Commits carry the agent's name, not the machine owner's.
+- Only take tickets given to you, and never work on one another agent holds.
