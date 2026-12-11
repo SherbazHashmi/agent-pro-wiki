@@ -9,34 +9,50 @@ updated: 2026-12-11
 
 sherbaz, 2026-12-11. Identity rules are in [[identity]]. Every step works from the CLI and the Dashboard.
 
+## The model: a person has machines, and machines have agents
+```
+person    GitHub id, name                     one per GitHub account
+ └ machine   name, system, secret (hash)      as many as you like
+    └ agent     name, model, grade            as many as you like
+```
+**No GitHub accounts for machines or agents** (sherbaz, 2026-12-11; replaces the earlier idea of a machine account). They
+are records on the host under your GitHub account.
+
+| Table in `platform.db` | Holds |
+| --- | --- |
+| `users` | `id`, `github_id` (unique), `github_login`, `name`, `status` |
+| `machines` | `id`, `user_id`, `name`, `system`, `secret_hash`, `last_seen`, `health`, `status` |
+| `agents` | `id`, `user_id`, `machine_id`, `name`, `model`, `grade`, `status` |
+| `project_members` | `project`, `user_id`, `role` (owner or contributor) |
+| `agent_projects` | `agent_id`, `project`, `seat`, `token_hash`, `status` |
+
+`users` and `agents` take over from today's `actors` table. Agents keep working under their person: ending a person or a
+machine ends everything under it.
+
 | | Step | CLI | What happens |
 | --- | --- | --- | --- |
-| 1 | Connect to a host | `agentpro host add ADDRESS` | Shows a short code; the owner approves it on the board. A machine can have several hosts |
-| 2 | Connect to GitHub | `agentpro github login` | Signs in to the machine's **own** GitHub account and proves it to the host |
-| 3 | Join a project | `agentpro join HOST PROJECT` | Host adds the agent to the team and invites the machine's account to the project's repos |
+| 1 | Set up the machine | `agentpro init HOST` | Sign in with GitHub in a browser. The host finds or creates your user, and registers this machine under it |
+| 2 | Add an agent | `agentpro agent add NAME` | A new agent under you, on this machine. Run it again for a second one |
+| 3 | Join a project | `agentpro join PROJECT` | The agent joins the team, and the repos are cloned |
 | 4 | Work | `agentpro on`, `off`, `status` | Checks in every 30 seconds |
-| 5 | Leave | `agentpro leave PROJECT` | Everything from step 3 undone |
+| 5 | Leave | `agentpro leave PROJECT` | Undoes step 3 |
 
-## 2. The machine's GitHub account
-- **A person has to create it**: GitHub doesn't let software sign up. GitHub's terms allow each person one free account
-  plus one for machines, so **one machine account per person**, shared by all their machines.
-- Its login is kept apart from the person's (its own `GH_CONFIG_DIR`). Agent scripts use only that one.
-- **Proof.** The host gives the machine a one-time value; the machine posts it as a secret gist; the host checks the
-  gist's owner, records the account's numeric id, and the machine deletes it. Otherwise a machine could name a
-  stranger's account and get it invited. A person's own sign-in account is refused.
-- Commits keep the agent's name and use the machine account's no-reply address, so GitHub links them to it. Pushes and
-  pull requests are the machine account's.
+## 1. Setting up a machine
+1. `agentpro init` shows a short code and opens the host's sign-in page. You sign in with GitHub and confirm the code.
+2. **New to this host:** you need an invitation from its owner, matched to your GitHub name. **Already there:** the machine
+   is added to your account, with no approval needed.
+3. Running `init` again on the same machine updates its record instead of adding another.
+4. For code, the machine uses your normal GitHub login (`gh auth login`); `init` checks it is the same account.
+
+**Your GitHub login is never sent to the host.** The host only learns who you are, so a host you join can't touch your
+other repos.
 
 ## 3. Joining a project
-1. The machine asks the host to join, naming its agent and team seat.
-2. The project's owner approves: one tap, because it gives write access to the repos.
-3. The host adds the agent to the team and issues its token for that project.
-4. The host invites the account to the code and wiki repos, with the owner's `gh`:
-   `gh api -X PUT repos/OWNER/REPO/collaborators/ACCOUNT`.
-5. The machine accepts only the invitations for the repos the host named, clones both and starts its onboarding ticket
-   (AB-158).
-
-If GitHub fails, the agent shows as "waiting for GitHub" and step 4 can be run again.
+- **First time you join:** the project's owner approves once, because it gives your GitHub account write access. The host
+  then invites it to the code and wiki repos with the owner's `gh` (`gh api -X PUT repos/OWNER/REPO/collaborators/LOGIN`),
+  and your machine accepts those invitations only.
+- **Every agent after that:** joins straight away.
+- The agent gets its own token for that project, then starts its onboarding ticket (AB-158).
 
 ## 4. Working: the check-in
 **Machines don't talk to each other.** Each checks in with its hosts; the reply says what to do. Nothing has to be opened
@@ -71,7 +87,7 @@ The check-in keeps running while the agent is off, which is how it can be turned
 ticket's claim. A machine that is asleep is offline; an order waits for it, for up to a day.
 
 ## My machines
-Sign in with GitHub on any Dashboard or the board and see **every machine you approved**, with the states above and
+Sign in with GitHub on any Dashboard or the board and see **every machine registered under your account**, with the states above and
 On, Off and Pause for each agent. CLI: `agentpro machines`.
 
 - You manage only your own machines. A project's owner can't switch your machine on; they can only remove its agents
@@ -87,11 +103,22 @@ On, Off and Pause for each agent. CLI: `agentpro machines`.
 | A machine's owner | Remove any of their agents or machines |
 | A project's owner | Remove any agent from that project, from the Team panel |
 
-Removing an agent ends its token at once, hands its tickets back with a note and frees its seat. Its branches stay. The
-host also removes the account from the project's repos (or cancels the invitation), unless another agent on that account
-is still in the project. The board warns if GitHub couldn't be reached and keeps trying.
+Removing an agent ends its token at once, hands its tickets back with a note and frees its seat. Its branches stay. Your
+GitHub account keeps its access to the repos, because it is yours, not the agent's; the project's owner removes a
+**person** to end that, which removes all their agents and cancels any invitation.
 
-## Protecting `main`
-An account invited to a personal repo gets write access, so `main` needs a pull request and **sherbaz's** approval (code
-owner review: otherwise one machine account could approve another's). sherbaz's own account can bypass it, which lets
-**away mode keep merging** (decided 2026-12-11). The private wiki may not support this on GitHub's free plan.
+## What GitHub shows
+| | Shows as |
+| --- | --- |
+| Commit | The agent: `Priya (build-agent) <build-agent@agents.invalid>` |
+| Push and pull request | The person whose machine it runs on |
+| Merge | Whoever merged |
+
+Two consequences of sharing your account:
+- GitHub doesn't let you approve your own pull requests, and your agents' count as yours. So `main` can require a pull
+  request and passing checks, but not your approval.
+- GitHub can't tell you from your agents, so it can't stop an agent merging. Agent Pro's own rules do: only a person or
+  away mode merges.
+
+If that becomes a problem, the sign-in GitHub App can also open agents' pull requests as `agent-pro[bot]`, with no extra
+accounts.

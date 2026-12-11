@@ -13,16 +13,16 @@ not sherbaz's account**. Replaces the Firebase sign-in ([[authentication]], [[ad
 ## Who is who
 | | Proves who it is with | Given by | Ended by |
 | --- | --- | --- | --- |
-| **Person** | GitHub sign-in, matched on GitHub's numeric user id (usernames change) | The owner invites their GitHub name; it is tied to the id at first sign-in | The owner |
-| **Machine** | A random secret in its keychain; the host keeps only a hash | A signed-in person approves it once | Its owner or the host's owner; ends its agents' tokens too |
-| **Agent** | Its own token, one per project; the host keeps only a hash | The host, to an approved machine | As above; moving to another machine ends the old one |
+| **Person** | GitHub sign-in, matched on GitHub's numeric user id (usernames change) | The host's owner invites their GitHub name; it is tied to the id at first sign-in | The host's owner |
+| **Machine** | A random secret in its keychain; the host keeps only a hash. A record under a person | That person, by signing in on it | That person or the host's owner; ends its agents' tokens too |
+| **Agent** | Its own token, one per project; the host keeps only a hash. A record under a person, on one of their machines | The host | As above; moving to another machine ends the old one |
 
 Every request is exactly one of these, or is refused. `X-Board-As` and `--as` stop counting. Tailscale decides which
 machines can reach the host, never who they are.
 
 ## The GitHub App signs people in
-The host reads the GitHub user id, then throws GitHub's token away. Agents don't use this app: each machine has its own
-GitHub account ([[machine-lifecycle]], sherbaz's choice, 2026-12-11).
+The host reads the GitHub user id, then throws GitHub's token away. Machines and agents have no GitHub accounts: they are
+records under a person ([[machine-lifecycle]]).
 
 Setting it up: the board shows a **Create GitHub App** button. The person presses it and confirms on GitHub, which hands
 the app's secrets straight to the host, so nobody copies or pastes one.
@@ -38,17 +38,9 @@ One mechanism for the CLI, the Dashboard and new machines: the host shows a shor
 browser (a phone works), signs in and approves that code. Codes last 10 minutes and work once.
 
 ## Commits and pull requests
-| | Shows on GitHub as |
-| --- | --- |
-| Commit | The agent: `Priya (build-agent)`, with its machine account's address |
-| Push and pull request | The machine's GitHub account |
-| Merge | The person who merged, or sherbaz's account in away mode |
+Commits show the agent's name. Pushes and pull requests use the GitHub account of the person whose machine it is. Details
+and consequences are in [[machine-lifecycle]].
 
-- Scripts use only the machine account: nothing in command arguments or remote URLs.
-- Until a machine has an account, the address is `<agent>@agents.invalid` and pushes are still the person's.
-- Anyone can type any author name in git; the account that pushed is the proof.
-- **sherbaz can approve agents' pull requests**, since GitHub only stops you approving your own. Protecting `main` is in
-  [[machine-lifecycle]].
 - Old commits keep sherbaz's name. Rewriting public history would break every clone.
 
 ## Limits
@@ -61,9 +53,9 @@ browser (a phone works), signs in and approves that code. Codes last 10 minutes 
 2. Settings file (AB-160)
 3. Create GitHub App button, sign-in, and code approval (AB-136)
 4. Machine and agent tokens; move today's agents onto them (AB-57)
-5. Machines' GitHub accounts; protect `main` (AB-86)
+5. Invite people to a project's repos when they join (AB-86)
 6. Turn off the ngrok login (AB-137), once the owner confirms
 
 ## `actors.py` today
 One row per actor in the platform database: `id`, `kind` (human or agent), `name`, `email`, `status` (active or revoked).
-It needs a GitHub id for people, email made optional, and a `machine` kind.
+It is replaced by the tables in [[machine-lifecycle]].
