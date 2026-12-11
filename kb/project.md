@@ -16,7 +16,7 @@ As of 2026-12-11. Whoever merges or installs updates this.
 | | State |
 | --- | --- |
 | `main` | Has PR 14 (board error fixes, team list, project links) and PR 15 (sign-in, machines, agents, project queues) |
-| Live board | Older: release `f16e64b`. PRs 14 and 15 are **not live yet** |
+| Live board | Up to date: `2f2b860` (PRs 14 and 15). Sign-in is being set up and isn't required yet |
 | PR 16 | Onboarding for new machines. In review |
 
 Turning sign-in on is a separate step: `plans/sign-in.md`.
