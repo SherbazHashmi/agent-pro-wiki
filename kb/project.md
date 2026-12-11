@@ -15,9 +15,8 @@ As of 2026-12-11. Whoever merges or installs updates this.
 
 | | State |
 | --- | --- |
-| `main` | Has PRs 14 and 15 (sign-in, machines, agents, project queues) and 16 (onboarding) |
-| Live board | Up to date: `2f2b860` (PRs 14 and 15). Sign-in works and isn't required yet |
-| PR 17 | Set up machines and agents from the web and the Dashboard; choose models. In review |
+| `main` | Has PRs 14 and 15 (sign-in, machines, agents, project queues), 16 (onboarding) and 17 (agents and models from the web and Dashboard) |
+| Live board | Up to date: `aa72f57` (up to PR 17). Sign-in works and isn't required yet |
 
 Turning sign-in on is a separate step: `plans/sign-in.md`.
 
