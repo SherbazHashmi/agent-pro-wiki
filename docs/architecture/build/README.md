@@ -34,6 +34,8 @@ Built: [[agents-at-work]] (how agents do tickets, and how you see them) · [[que
 3. The ticket says what to build; the sheet gives the contract. No "see the parent ticket".
 4. First line `Extends: <files>`, second line `Read: <sheet path>`.
 5. Anything in `runner/dashboard/config/bin/`, security or credentials is a **[lead]** ticket.
+6. A ticket that changes a screen also has `Read: docs/architecture/design/design-system.md`. Every sheet's
+   UI is built to [[design-system]]: mobile first, tokens only. Known gaps are in [[ui-audit]].
 
 ## Later
 The Firebase board ([[firestore-data-model]], [[authentication]]) is designed but not split: it needs
