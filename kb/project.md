@@ -15,9 +15,11 @@ As of 2026-12-11. Whoever merges or installs updates this.
 
 | | State |
 | --- | --- |
-| `main` | Has PR 14: board error fixes, team list, project links |
-| Live board | Older: release `f16e64b`. PR 14 is **not live yet** |
-| PR 15 | Sign-in, machines, agents, project queues. In review; see `plans/sign-in.md` |
+| `main` | Has PR 14 (board error fixes, team list, project links) and PR 15 (sign-in, machines, agents, project queues) |
+| Live board | Older: release `f16e64b`. PRs 14 and 15 are **not live yet** |
+| PR 16 | Onboarding for new machines. In review |
+
+Turning sign-in on is a separate step: `plans/sign-in.md`.
 
 **A merge doesn't change the live board.** It is a copy, updated only by this, on the host Mac:
 

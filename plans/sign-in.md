@@ -5,7 +5,8 @@ Updated 2026-12-11. For whoever carries on.
 | | State |
 | --- | --- |
 | [PR 14](https://github.com/SherbazHashmi/agent-pro/pull/14) `board-fixes`: scorecard error, team, links | Merged 2026-12-11; live after `make host-install` |
-| [PR 15](https://github.com/SherbazHashmi/agent-pro/pull/15) `sign-in`: everything else (includes 14) | Built and tested; waiting for review and merge |
+| [PR 15](https://github.com/SherbazHashmi/agent-pro/pull/15) `sign-in`: everything else (includes 14) | Merged 2026-12-11; live after `make host-install` |
+| [PR 16](https://github.com/SherbazHashmi/agent-pro/pull/16): `ONBOARDING.md` for new machines | Waiting for review and merge |
 
 Specs: [API](../docs/architecture/build/api/README.md), [queues](../docs/architecture/build/api/queue.md),
 [agents at work](../docs/architecture/build/agents-at-work.md).
@@ -14,7 +15,7 @@ Specs: [API](../docs/architecture/build/api/README.md), [queues](../docs/archite
 A real GitHub sign-in; the new agents on a real model; a second machine; the Dashboard's "My agents" card on screen.
 
 ## Switching over (AB-57), with Sherbaz
-1. Merge 15; `make host-install`. Nothing changes yet.
+1. `make host-install`. Nothing changes yet.
 2. Set `BOARD_OWNER_GITHUB` and `BOARD_PUBLIC_URLS`; press *Create GitHub App*.
 3. Sherbaz signs in, then `agentpro init` on the host Mac and adds agents; they join seats: scrum-master-1,
    builder-1, qa-1, supervisor-1.
