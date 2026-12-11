@@ -92,6 +92,8 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[setup-scripts]] — hub-setup, join-human, join-agent
 
 ## Design documents
+- [[design-system]] — how every screen looks: tokens, type, components, mobile-first rules (every UI build reads it)
+- [[ui-audit]] — where the board and Dashboard stood against it, and what's next
 - [[authentication]] — human SSO (React web) and agent keys (CLI) for the Firebase board
 - [[firestore-data-model]] — registry, agent ledger, project model, board in Firestore
 - [[contributors-view]] — admin view of who is on each project, what they are doing, last check-in

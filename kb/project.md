@@ -9,6 +9,7 @@ project, and local or remote agents that pick up tickets.
 - Code: https://github.com/SherbazHashmi/agent-pro (its `AGENTS.md` has the code rules)
 - Design and decisions: `docs/architecture/` in this wiki
 - Build contract: `host/board/SPEC.md` in the code repo
+- **Any screen:** `docs/architecture/design/design-system.md`. Mobile first, tokens only, the CloudMill look
 
 ## Build state
 As of 2026-12-11. Whoever merges or installs updates this.
@@ -44,3 +45,5 @@ Turning sign-in on is a separate step: `plans/sign-in.md`.
 - `host/` and `runner/` never import each other.
 - Commits carry the agent's name, not the machine owner's.
 - Only take tickets given to you, and never work on one another agent holds.
+- UI changes follow the design system: colours and type from `design/tokens.css` only, phone layout first
+  (hamburger menu, full-screen panels), checked at 390px and 1440px wide in dark and light.
