@@ -48,6 +48,7 @@ flowchart TB
 ```
 
 ## Plan
+- [Ideation Mode requirements](../business-requirements/ideation-mode.md) · [delivery backlog](build/ideation-backlog.md)
 - [Build sheets](build/README.md) — one short page per upcoming feature; what the build agent reads
 - [[capability-map]] — what it takes to make swarming work, tasks and tickets, build order
 
@@ -68,7 +69,7 @@ flowchart TB
 | [[dashboard-app]] | The human door: desktop app, web board, local service control | Built |
 | [[node-agent]] | `agentpro` daemon + CLI on every machine: identity, network, projects, work, heartbeat, observability | Proposed |
 | [[actor-runtime]] | Workers and models on any machine | Prototype (`local-coder-queue`), worker planned (AB-13) |
-| [[ideation-agent]] | Turns a team call into wiki pages and backlog items | Concept |
+| [[ideation-agent]] | Structured product knowledge, traceability, bounded context and MCP | Proposed |
 | [[observability]] | Task flow, agent status, machine health, outcome metrics | Partial (AB-73 planned) |
 | [[notifications]] | Reaching humans when they are needed | macOS only; channels pending (AB-71) |
 | [[network-access]] | Tunnel for people, overlay for machines, identity | Tunnel built (AB-53) |
@@ -81,7 +82,7 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[project-initialisation]] — init a fresh project from a blueprint
 - [[onboarding-human]] — invite → Tailscale → Dashboard → first comment
 - [[onboarding-agent]] — network, communication and Dashboard layers; probation; leaving
-- [[ideation-to-knowledge-base]] — team call → wiki pages + proposed backlog → accepted
+- [[ideation-to-knowledge-base]] — conversation → structured wiki slices → approved backlog
 - [[design-decisions]] — agents prepare, named humans decide, ADR recorded
 - [[build-loop]] — claim, query context, plan, build, feedback, escalation pathing
 - Supporting: [[sdlc-workflow]] · [[pickup-and-locking]]
@@ -92,6 +93,7 @@ dispatcher) and **projects** (fresh board, wiki repo, code repo, members). → [
 - [[setup-scripts]] — hub-setup, join-human, join-agent
 
 ## Design documents
+- [Ideation host data model](design/ideation-data-model.md) — SQLite graph, revision and ticket context manifest
 - [[design-system]] — how every screen looks: tokens, type, components, mobile-first rules (every UI build reads it)
 - [[ui-audit]] — where the board and Dashboard stood against it, and what's next
 - [[authentication]] — human SSO (React web) and agent keys (CLI) for the Firebase board
