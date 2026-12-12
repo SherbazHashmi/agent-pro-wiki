@@ -1,42 +1,16 @@
 ---
 title: "Flow: ideation to knowledge base"
-aliases: [Ideation flow]
-tags: [architecture, flow]
+tags: [architecture, flow, ideation]
+status: proposed
+updated: 2026-12-12
 ---
 
-# Flow: ideation with an agent → knowledge base and backlog
-
-**Goal:** a team conversation becomes durable knowledge (wiki) and proposed work (backlog), with nothing
-entering the build until a human accepts it.
-
-```mermaid
-flowchart LR
-  C[Team call or chat] -- summon --> IA[Ideation agent]
-  IA --> N[Call notes]
-  IA --> WK[(Wiki: ideas, options, decisions)]
-  IA --> BI[Proposed backlog items, each linked to its wiki page]
-  BI --> PO{Product owner reviews}
-  PO -- accept --> BL[Backlog] --> SP[Architect drafts spec]
-  PO -- reject / park --> WK
-  SP --> DD[[design-decisions]]
-```
-
-## Steps
-1. **Summon.** Anyone in a call or chat summons the ideation agent; participants are told it is listening.
-2. **Capture.** It writes call notes, then distils ideas, options considered and decisions into wiki pages
-   ([[wiki]]), citing the notes.
-3. **Propose.** Agreed work becomes *proposed* backlog items with the outcome wanted and a link to the page.
-4. **Accept.** The product owner accepts, edits or parks each item. Only accepted items enter Backlog.
-5. **Spec.** The architect turns accepted items into specs; open questions go to [[design-decisions]].
-
-## Rules
-- The ideation agent never moves work past Backlog.
-- Every backlog item and spec traces back to the conversation that produced it.
-- Recording needs consent from everyone in the call.
-
-Related: [[ideation-agent]] · [[manifesto#The shared state|manifesto › The shared state]]
-
-## Data ([[firestore-data-model]])
-| Reads | Writes |
-| --- | --- |
-| `projects/{p}` | Wiki pages (git); `tickets` proposed in Backlog with `docs` links; `events` |
+# Flow: ideation to knowledge base and backlog
+1. Human starts conversation in compatible MCP client; agent retrieves focused project slice and trace.
+2. Discuss and propose small requirement, journey, epic, architecture and story notes in existing wiki; assemble structured links and candidate tickets. No raw transcript required; recording requires consent if introduced.
+3. Host validates draft, prepares wiki PR, pins candidate revisions and submits immutable proposal.
+4. Human reviews, edits, rejects, parks or approves exact manifest; Git and database consistency checked. No build from unapproved scope.
+5. Authorised release creates existing board backlog tickets once, with epic link, acceptance, grade, dependencies and explicit context manifest. Existing release/claim rules apply.
+6. Build agent sees all applicable slice references, loads minimum sufficient pinned bodies and records evidence; existing QA/supervisor validate. New scope or contradiction returns as a proposal.
+7. Progress shows specification, delivery, verification; future QA exploration uses same graph.
+Related: [[ideation-agent]] · [data model](../design/ideation-data-model.md) · [[build-loop]].

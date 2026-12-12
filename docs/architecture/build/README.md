@@ -27,6 +27,10 @@ with only approvals from them.
 
 Built: [[agents-at-work]] (how agents do tickets, and how you see them) · [[queue]] (one agent, many projects)
 
+## Ideation Mode (proposed)
+- [Delivery backlog](ideation-backlog.md) — epic linking and structured dependencies first, then host data model, app logic and MCP.
+- [Draft ticket payloads](ideation-tickets.json) — Claude Code import after review; not live tickets.
+
 ## Rules for tickets built by the local agent
 1. At most **one source file and its test file**. Two source files only if one change is a few lines.
 2. Prefer a **new small module** over adding to `db.py`, `server.py` or `app.js` (700–1200 lines;

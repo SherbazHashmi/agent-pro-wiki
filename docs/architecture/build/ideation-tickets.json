@@ -1,0 +1,878 @@
+{
+  "project": "agent-pro",
+  "epic": "Ideation Mode",
+  "status": "proposed",
+  "schema_note": "Import IDE-01 first; IDE-02–05 reference-only. Until foundation deployed keep remaining tickets Backlog. Afterwards map actual ticket IDs and set epic_id/depends_on via new API. Do not send unsupported fields to older host.",
+  "tickets": [
+    {
+      "planning_key": "IDE-01",
+      "depends_on_planning_keys": [],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 1,
+      "payload": {
+        "title": "[IDE-01] Epic linking and structured ticket dependencies [lead]",
+        "description": "Extends: host/board/db.py, host/board/server.py, host/board/api_v1.py, host/board/static/app.js, shared/board_cli.py, host/board/supervisor_merge.py, runner/agent/work.py\nRead: docs/architecture/build/ideation/ide-01.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-01. Implement epic linking and structured dependencies in existing board model, claim gating and API/CLI/UI. One Gold lead ticket, focused commits, no new scheduler.",
+        "acceptance": "Existing tickets migrate with epic_id=null and depends_on=[]; restart is idempotent; IDs, status, grade, assignee, lease and history preserved.\nCreate/rename/archive epics; link/unlink existing tickets; filter by epic or ungrouped and display counts. Epics are not executable tickets.\nSet multiple prerequisites across epics; show reverse dependents and unmet reasons. Reject unknown, cross-project, self and circular links atomically, including concurrent opposite edits.\nUnfinished prerequisites prevent new claims and queue counts, including directly assigned and reply-priority work; atomic claim rechecks eligibility. Done prerequisites restore eligibility without overriding Backlog, manual block, grade or priority.\nReopened prerequisites block unclaimed direct dependents; flag active/completed and transitive impacted work for review. Preserve branch/lease/history; prevent further automated advancement/merge until resolved; no silent rollback or reopen.\nAuthenticated, project-authorised edits and audit; agents cannot remove dependencies to bypass gate. Existing UI and CLI show epic, prerequisites, dependents and unmet reason separately from manual blocks.\nRegression tests cover migration, graph, API, concurrency, reopen, grade/lease and UI; make test && make check pass. No live deployment without approval.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "urgent",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Combined contract",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-01.md"
+          },
+          {
+            "title": "Requirements",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/epics.md"
+          },
+          {
+            "title": "Epic model",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/epics.md"
+          },
+          {
+            "title": "Dependency model",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/dependencies.md"
+          },
+          {
+            "title": "Design system",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/design-system.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-06",
+      "depends_on_planning_keys": [
+        "IDE-01"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 6,
+      "payload": {
+        "title": "[IDE-06] Knowledge graph schema and migrations",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-06.md\nPlanning key: IDE-06. Extend knowledge schema for typed entities/edges, ticket links; add indexes and migration checks. Preserve epic_id.\nDependencies: IDE-01. Test target (proposed): host/board/tests/test_ideation_06.py.",
+        "acceptance": "Typed foreign keys/unique edges; old epic links survive; idempotent migration and restore; no second DB. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-06",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-06.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/knowledge.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/traceability.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-07",
+      "depends_on_planning_keys": [
+        "IDE-06",
+        "IDE-12"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 7,
+      "payload": {
+        "title": "[IDE-07] Typed knowledge graph service",
+        "description": "Extends: host/board/knowledge_store.py\nRead: docs/architecture/build/ideation/ide-07.md\nPlanning key: IDE-07. Implement project-local typed CRUD and trace queries, approved vs draft boundary, archive and reverse lookup.\nDependencies: IDE-06, IDE-12. Test target (proposed): host/board/tests/test_ideation_07.py.",
+        "acceptance": "Reject bad edge type, cycles, primary epic contradiction and cross-project access; deduplicate reverse reads; no raw wiki body. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-07",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-07.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/knowledge.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/traceability.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-08",
+      "depends_on_planning_keys": [
+        "IDE-06"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 8,
+      "payload": {
+        "title": "[IDE-08] Revision and slice schema",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-08.md\nPlanning key: IDE-08. Add immutable revision/slice manifest tables, approved revision pointer, ticket context manifest tables and current ticket pointer. Preserve links.\nDependencies: IDE-06. Test target (proposed): host/board/tests/test_ideation_08.py.",
+        "acceptance": "Migration repeat; revision belongs to item; pinned slice uniqueness; old tickets null; no destructive rewrite. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-08",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-08.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/context.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/context.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-09",
+      "depends_on_planning_keys": [
+        "IDE-08"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 9,
+      "payload": {
+        "title": "[IDE-09] Pinned wiki slice resolver [lead]",
+        "description": "Extends: host/board/wiki_slices.py\nRead: docs/architecture/build/ideation/ide-09.md\nPlanning key: IDE-09. Read registered wiki commit/path/heading, validate digest/size and project; compose overview via ordered references. Safe argv and isolated read-only Git access.\nDependencies: IDE-08. Test target (proposed): host/board/tests/test_ideation_09.py.",
+        "acceptance": "Different commits resolve correctly; traversal/symlink/foreign repo rejected; missing/digest mismatch explicit; no shared checkout reset. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-09",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-09.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/context.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/context.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-10",
+      "depends_on_planning_keys": [
+        "IDE-07",
+        "IDE-08",
+        "IDE-09"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 10,
+      "payload": {
+        "title": "[IDE-10] Ticket context manifest service",
+        "description": "Extends: host/board/ticket_context.py\nRead: docs/architecture/build/ideation/ide-10.md\nPlanning key: IDE-10. Generate immutable applicable slice refs from approved graph; role/required/position; bind current manifest and expose compact retrieval contract. Add audit and replan on version change.\nDependencies: IDE-07, IDE-08, IDE-09. Test target (proposed): host/board/tests/test_ideation_10.py.",
+        "acceptance": "All applicable key slices represented; legacy null supported; mandatory role missing flagged; same hash on retry; scope/claimed state safe. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-10",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-10.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/context.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/context.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-11",
+      "depends_on_planning_keys": [
+        "IDE-08"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 11,
+      "payload": {
+        "title": "[IDE-11] Proposal and approval schema",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-11.md\nPlanning key: IDE-11. Add proposal/operation/release/dependency tables; immutable submitted manifest, optimistic versions, idempotency and audit constraints.\nDependencies: IDE-08. Test target (proposed): host/board/tests/test_ideation_11.py.",
+        "acceptance": "Fresh/populated/repeated migration; unique operation keys; FK and invalid state tests; no code dispatch. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-11",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-11.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/delivery.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-12",
+      "depends_on_planning_keys": [
+        "IDE-11"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 12,
+      "payload": {
+        "title": "[IDE-12] Evidence schema and store",
+        "description": "Extends: host/board/verification_store.py, host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-12.md\nPlanning key: IDE-12. Add evidence migration in a small prerequisite if needed; append/query revision-bound verification; validate target/test and code baseline.\nDependencies: IDE-11. Test target (proposed): host/board/tests/test_ideation_12.py.",
+        "acceptance": "Invalid revision denied; append-only; latest relevant evidence retrievable; missing/stale distinguishable. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-12",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-12.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/evidence.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/progress.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-13",
+      "depends_on_planning_keys": [
+        "IDE-07",
+        "IDE-09",
+        "IDE-10"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 13,
+      "payload": {
+        "title": "[IDE-13] Knowledge read API and trace [lead]",
+        "description": "Extends: host/board/api_v1.py, host/board/knowledge_api.py\nRead: docs/architecture/build/ideation/ide-13.md\nPlanning key: IDE-13. Expose paginated project knowledge/trace/slice and ticket context reads; narrow auth, no direct storage access.\nDependencies: IDE-07, IDE-09, IDE-10. Test target (proposed): host/board/tests/test_ideation_13.py.",
+        "acceptance": "Project scoped read, revoked identity, invalid paths and bounded response; ticket shows all refs, old links unchanged. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-13",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-13.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/service.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/traceability.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-14",
+      "depends_on_planning_keys": [
+        "IDE-13"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 14,
+      "payload": {
+        "title": "[IDE-14] Ticket context panel and CLI",
+        "description": "Extends: host/board/static/app.js, host/board/static/ticket-context.js, shared/board_cli.py\nRead: docs/architecture/build/ideation/ide-14.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-14. Display all key manifest entries with role, pinned revision, resolution status and links; CLI show manifest. Split UI and CLI into separate child tickets before dispatch if needed.\nDependencies: IDE-13. Test target (proposed): host/board/tests/test_ideation_14_ui.py.",
+        "acceptance": "All applicable entries visible even if not loaded; pinned link opens selected content; legacy ticket graceful; mobile/desktop and JSON output. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-14",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-14.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/context.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/context.md"
+          },
+          {
+            "title": "Design system",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/design-system.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-15",
+      "depends_on_planning_keys": [
+        "IDE-13"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 15,
+      "payload": {
+        "title": "[IDE-15] Runner bounded context selection and evidence",
+        "description": "Extends: runner/agent/work.py, runner/agent/context_slices.py\nRead: docs/architecture/build/ideation/ide-15.md\nPlanning key: IDE-15. Extend _documents with compact full manifest and mandatory selected bodies; model budget, explicit expansion, exact pinned read, record actual slices. Preserve legacy path.\nDependencies: IDE-13. Test target (proposed): runner/agent/tests/test_ideation_15.py.",
+        "acceptance": "No silent mandatory truncation; optional omissions visible; over-budget/missing blocks; two versions concurrent; resume replan; test legacy and no cross-import. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-15",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-15.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/context.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/context.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-16",
+      "depends_on_planning_keys": [
+        "IDE-09",
+        "IDE-11",
+        "IDE-13"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 16,
+      "payload": {
+        "title": "[IDE-16] Draft proposals and wiki PR writer [lead]",
+        "description": "Extends: host/board/ideation_proposals.py, host/board/wiki_slices.py\nRead: docs/architecture/build/ideation/ide-16.md\nPlanning key: IDE-16. Create typed draft ops, isolated wiki branch/PR, validate candidate, submit immutable hash; split Git writer if scope grows. Never approve automatically.\nDependencies: IDE-09, IDE-11, IDE-13. Test target (proposed): host/board/tests/test_ideation_16.py.",
+        "acceptance": "Retry idempotent; no secrets/unsafe paths; submitted immutable; orphan PR reconciliation; no ticket created. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-16",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-16.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/handoff.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-17",
+      "depends_on_planning_keys": [
+        "IDE-16"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 17,
+      "payload": {
+        "title": "[IDE-17] Human review and atomic approval [lead]",
+        "description": "Extends: host/board/ideation_approval.py\nRead: docs/architecture/build/ideation/ide-17.md\nPlanning key: IDE-17. Human-only review exact manifest, verify Git and optimistic versions, commit graph/pins/audit atomically. API integration minimal, split if large.\nDependencies: IDE-16. Test target (proposed): host/board/tests/test_ideation_17.py.",
+        "acceptance": "Agent approval denied; changed candidate requires review; Git failure/DB rollback no baseline change; conflict explicit; replay safe. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-17",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-17.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/delivery.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-18",
+      "depends_on_planning_keys": [
+        "IDE-10",
+        "IDE-11",
+        "IDE-17"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 18,
+      "payload": {
+        "title": "[IDE-18] Idempotent ticket materialisation and release [lead]",
+        "description": "Extends: host/board/ideation_release.py, host/board/db.py\nRead: docs/architecture/build/ideation/ide-18.md\nPlanning key: IDE-18. Compose ticket creation transaction, persist epic and pinned manifest, approved operations into Backlog once. Reuse IDE-01 dependency table and claim gate; map proposal-local IDs to actual ticket IDs atomically. No second scheduler.\nDependencies: IDE-10, IDE-11, IDE-17. Test target (proposed): host/board/tests/test_ideation_18.py.",
+        "acceptance": "Retry one ticket per op; partial transaction rollback; unapproved or unresolved dependencies cannot dispatch; current queue/grade/QA untouched. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-18",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-18.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/delivery.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-19",
+      "depends_on_planning_keys": [
+        "IDE-07",
+        "IDE-12",
+        "IDE-18"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 19,
+      "payload": {
+        "title": "[IDE-19] Progress rollups",
+        "description": "Extends: host/board/ideation_progress.py\nRead: docs/architecture/build/ideation/ide-19.md\nPlanning key: IDE-19. Derive distinct counts for spec/delivery/verification, include planned/unreleased and direct tickets; no percentage for unknown.\nDependencies: IDE-07, IDE-12, IDE-18. Test target (proposed): host/board/tests/test_ideation_19.py.",
+        "acceptance": "Shared task dedupe; stale/failed evidence prevents verified; blocked/unlinked shown; empty denominator unknown. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-19",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-19.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/ideation-data/evidence.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/progress.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-20",
+      "depends_on_planning_keys": [
+        "IDE-13",
+        "IDE-17",
+        "IDE-18"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 20,
+      "payload": {
+        "title": "[IDE-20] Knowledge and proposal web views",
+        "description": "Extends: host/board/static/ideation.js, host/board/static/index.html\nRead: docs/architecture/build/ideation/ide-20.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-20. Existing web UI browse artefacts/trace, review exact proposal/diff, explicit approve and release actions. Split into focused UI tickets before dispatch.\nDependencies: IDE-13, IDE-17, IDE-18. Test target (proposed): host/board/tests/test_ideation_20_ui.py.",
+        "acceptance": "Draft vs approved clear; review/dispatch separate; permission denied visibly; mobile/desktop design tokens. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "medium",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-20",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-20.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/handoff.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          },
+          {
+            "title": "Design system",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/design-system.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-21",
+      "depends_on_planning_keys": [
+        "IDE-19"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 21,
+      "payload": {
+        "title": "[IDE-21] Progress web view",
+        "description": "Extends: host/board/static/ideation-progress.js\nRead: docs/architecture/build/ideation/ide-21.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-21. Expose existing project UI spec/delivery/verification counts, missing links/tests, blocked/stale evidence.\nDependencies: IDE-19. Test target (proposed): host/board/tests/test_ideation_21_ui.py.",
+        "acceptance": "No conflation of Done with verified; correct distinct totals; empty unknown; responsive accessible view. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "silver",
+        "priority": "medium",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-21",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-21.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/progress.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/progress.md"
+          },
+          {
+            "title": "Design system",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/design/design-system.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-22",
+      "depends_on_planning_keys": [
+        "IDE-13",
+        "IDE-19"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 22,
+      "payload": {
+        "title": "[IDE-22] MCP adapter read tools",
+        "description": "Extends: shared/ideation_mcp.py\nRead: docs/architecture/build/ideation/ide-22.md\nPlanning key: IDE-22. Thin optional stdio MCP adapter using host HTTP, scoped credentials; list/search/focus/trace/read progress. Keep dependencies outside host standard-library runtime if SDK required.\nDependencies: IDE-13, IDE-19. Test target (proposed): tests/test_ideation_22.py.",
+        "acceptance": "Protocol smoke test; project scope; credential redaction; bounded results; no DB/Git/shell privileges. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "medium",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-22",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-22.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/service.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/discovery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-23",
+      "depends_on_planning_keys": [
+        "IDE-16",
+        "IDE-17",
+        "IDE-22"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 23,
+      "payload": {
+        "title": "[IDE-23] MCP proposal tools and client smoke test [lead]",
+        "description": "Extends: shared/ideation_mcp.py\nRead: docs/architecture/build/ideation/ide-23.md\nPlanning key: IDE-23. Add draft/propose/link/revise/submit operations only; document Claude Code local MCP setup and compatible clients, no claim of voice support. No approval/release tools.\nDependencies: IDE-16, IDE-17, IDE-22. Test target (proposed): tests/test_ideation_23.py.",
+        "acceptance": "Tool schema validation; draft to submitted flow; agent cannot approve/dispatch; smoke test with compatible client or explicit limitation. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "build",
+        "grade": "gold",
+        "priority": "medium",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-23",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-23.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/service.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/delivery.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    },
+    {
+      "planning_key": "IDE-24",
+      "depends_on_planning_keys": [
+        "IDE-01",
+        "IDE-14",
+        "IDE-15",
+        "IDE-18",
+        "IDE-20",
+        "IDE-21",
+        "IDE-23"
+      ],
+      "epic_key": "Ideation Mode",
+      "desired_rank": 24,
+      "payload": {
+        "title": "[IDE-24] End-to-end acceptance and adversarial QA",
+        "description": "Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests\nRead: docs/architecture/build/ideation/ide-24.md\nPlanning key: IDE-24. Independent acceptance: group legacy tickets, draft wiki slices, approve, release, route to existing workers, inspect context and verify progress. Fault injection at Git/DB boundary and stale revisions. Split runner integration tests if needed.\nDependencies: IDE-01, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23. Test target (proposed): host/board/tests/test_ideation_e2e.py.",
+        "acceptance": "No silent missing context, duplicate release, unauthorised write, claim regression or misleading completion. make test && make check; report actual live fleet trial separately. Add focused tests and keep existing regression suite passing.",
+        "type": "task",
+        "work": "qa",
+        "grade": "gold",
+        "priority": "high",
+        "status": "backlog",
+        "links": [
+          {
+            "title": "Build contract IDE-24",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/build/ideation/ide-24.md"
+          },
+          {
+            "title": "Relevant architecture/data slice",
+            "kind": "design",
+            "in": "wiki",
+            "at": "docs/architecture/components/ideation/progress.md"
+          },
+          {
+            "title": "Business requirement slice",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/progress.md"
+          }
+        ]
+      },
+      "needs": null,
+      "assignee": null,
+      "release_policy": "human-approved; after dependencies complete"
+    }
+  ]
+}
