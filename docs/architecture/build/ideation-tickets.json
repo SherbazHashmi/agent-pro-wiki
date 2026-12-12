@@ -2,7 +2,7 @@
   "project": "agent-pro",
   "epic": "Ideation Mode",
   "status": "proposed",
-  "schema_note": "payload uses current Board.create_ticket fields; planning metadata outside payload; do not send unsupported fields; after epic linking exists attach actual epic ID using new API; manual dependency gating until gate implemented",
+  "schema_note": "Import IDE-01 first; IDE-02–05 reference-only. Until foundation deployed keep remaining tickets Backlog. Afterwards map actual ticket IDs and set epic_id/depends_on via new API. Do not send unsupported fields to older host.",
   "tickets": [
     {
       "planning_key": "IDE-01",
@@ -10,9 +10,9 @@
       "epic_key": "Ideation Mode",
       "desired_rank": 1,
       "payload": {
-        "title": "[IDE-01] Epic schema and migration",
-        "description": "Extends: host/board/db.py, host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-01.md\nPlanning key: IDE-01. Implement additive knowledge_items/knowledge_events and nullable indexed tickets.epic_id after legacy migration; separate schema module and minimal Board hook. No UI/API.\nDependencies: none. Test target (proposed): host/board/tests/test_ideation_01.py.",
-        "acceptance": "Fresh/legacy/populated DB; idempotent restart; foreign keys valid; existing ticket values and claims unchanged. Add focused tests and keep existing regression suite passing.",
+        "title": "[IDE-01] Epic linking and structured ticket dependencies [lead]",
+        "description": "Extends: host/board/db.py, host/board/server.py, host/board/api_v1.py, host/board/static/app.js, shared/board_cli.py, host/board/supervisor_merge.py, runner/agent/work.py\nRead: docs/architecture/build/ideation/ide-01.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-01. Implement epic linking and structured dependencies in existing board model, claim gating and API/CLI/UI. One Gold lead ticket, focused commits, no new scheduler.",
+        "acceptance": "Existing tickets migrate with epic_id=null and depends_on=[]; restart is idempotent; IDs, status, grade, assignee, lease and history preserved.\nCreate/rename/archive epics; link/unlink existing tickets; filter by epic or ungrouped and display counts. Epics are not executable tickets.\nSet multiple prerequisites across epics; show reverse dependents and unmet reasons. Reject unknown, cross-project, self and circular links atomically, including concurrent opposite edits.\nUnfinished prerequisites prevent new claims and queue counts, including directly assigned and reply-priority work; atomic claim rechecks eligibility. Done prerequisites restore eligibility without overriding Backlog, manual block, grade or priority.\nReopened prerequisites block unclaimed direct dependents; flag active/completed and transitive impacted work for review. Preserve branch/lease/history; prevent further automated advancement/merge until resolved; no silent rollback or reopen.\nAuthenticated, project-authorised edits and audit; agents cannot remove dependencies to bypass gate. Existing UI and CLI show epic, prerequisites, dependents and unmet reason separately from manual blocks.\nRegression tests cover migration, graph, API, concurrency, reopen, grade/lease and UI; make test && make check pass. No live deployment without approval.",
         "type": "task",
         "work": "build",
         "grade": "gold",
@@ -20,145 +20,28 @@
         "status": "backlog",
         "links": [
           {
-            "title": "Build contract IDE-01",
+            "title": "Combined contract",
             "kind": "design",
             "in": "wiki",
             "at": "docs/architecture/build/ideation/ide-01.md"
           },
           {
-            "title": "Relevant architecture/data slice",
+            "title": "Requirements",
+            "kind": "reference",
+            "in": "wiki",
+            "at": "docs/business-requirements/ideation/epics.md"
+          },
+          {
+            "title": "Epic model",
             "kind": "design",
             "in": "wiki",
             "at": "docs/architecture/design/ideation-data/epics.md"
           },
           {
-            "title": "Business requirement slice",
-            "kind": "reference",
-            "in": "wiki",
-            "at": "docs/business-requirements/ideation/epics.md"
-          }
-        ]
-      },
-      "needs": null,
-      "assignee": null,
-      "release_policy": "human-approved; after dependencies complete"
-    },
-    {
-      "planning_key": "IDE-02",
-      "depends_on_planning_keys": [
-        "IDE-01"
-      ],
-      "epic_key": "Ideation Mode",
-      "desired_rank": 2,
-      "payload": {
-        "title": "[IDE-02] Epic store and direct ticket linking",
-        "description": "Extends: host/board/epics.py, host/board/db.py\nRead: docs/architecture/build/ideation/ide-02.md\nPlanning key: IDE-02. Implement create/list/rename/archive and link/unlink transactionally, typed validation and audit. Minimal Board integration; if not small split before dispatch.\nDependencies: IDE-01. Test target (proposed): host/board/tests/test_ideation_02.py.",
-        "acceptance": "Many tickets per epic; null ungrouped; invalid/archived target denied; claims unchanged; events same transaction; archive preserves links. Add focused tests and keep existing regression suite passing.",
-        "type": "task",
-        "work": "build",
-        "grade": "gold",
-        "priority": "urgent",
-        "status": "backlog",
-        "links": [
-          {
-            "title": "Build contract IDE-02",
+            "title": "Dependency model",
             "kind": "design",
             "in": "wiki",
-            "at": "docs/architecture/build/ideation/ide-02.md"
-          },
-          {
-            "title": "Relevant architecture/data slice",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/design/ideation-data/epics.md"
-          },
-          {
-            "title": "Business requirement slice",
-            "kind": "reference",
-            "in": "wiki",
-            "at": "docs/business-requirements/ideation/epics.md"
-          }
-        ]
-      },
-      "needs": null,
-      "assignee": null,
-      "release_policy": "human-approved; after dependencies complete"
-    },
-    {
-      "planning_key": "IDE-03",
-      "depends_on_planning_keys": [
-        "IDE-02"
-      ],
-      "epic_key": "Ideation Mode",
-      "desired_rank": 3,
-      "payload": {
-        "title": "[IDE-03] Epic API and permissions [lead]",
-        "description": "Extends: host/board/api_v1.py, host/board/server.py, host/board/epic_api.py\nRead: docs/architecture/build/ideation/ide-03.md\nPlanning key: IDE-03. Expose project-scoped epic CRUD and ticket link/unlink/read; use existing auth and minimal route adapter. Do not allow legacy anonymous writes to new routes.\nDependencies: IDE-02. Test target (proposed): host/board/tests/test_ideation_03.py.",
-        "acceptance": "Project membership, cross-project denial, invalid IDs, stale edits, safe claimed-ticket behaviour, old ticket API still works. Add focused tests and keep existing regression suite passing.",
-        "type": "task",
-        "work": "build",
-        "grade": "gold",
-        "priority": "urgent",
-        "status": "backlog",
-        "links": [
-          {
-            "title": "Build contract IDE-03",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/build/ideation/ide-03.md"
-          },
-          {
-            "title": "Relevant architecture/data slice",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/design/ideation-data/epics.md"
-          },
-          {
-            "title": "Business requirement slice",
-            "kind": "reference",
-            "in": "wiki",
-            "at": "docs/business-requirements/ideation/epics.md"
-          }
-        ]
-      },
-      "needs": null,
-      "assignee": null,
-      "release_policy": "human-approved; after dependencies complete"
-    },
-    {
-      "planning_key": "IDE-04",
-      "depends_on_planning_keys": [
-        "IDE-03"
-      ],
-      "epic_key": "Ideation Mode",
-      "desired_rank": 4,
-      "payload": {
-        "title": "[IDE-04] Epic selector and filtering on current board",
-        "description": "Extends: host/board/static/app.js, host/board/static/epics.js\nRead: docs/architecture/build/ideation/ide-04.md\nRead: docs/architecture/design/design-system.md\nPlanning key: IDE-04. Show epic in ticket detail/cards, create/select/unlink and filter by epic or ungrouped; add count view; use existing web design tokens and minimal hook.\nDependencies: IDE-03. Test target (proposed): host/board/tests/test_ideation_04_ui.py.",
-        "acceptance": "Existing tickets editable; filters work; no claim reset; 390/1440px light/dark; no new UI framework. Add focused tests and keep existing regression suite passing.",
-        "type": "task",
-        "work": "build",
-        "grade": "silver",
-        "priority": "urgent",
-        "status": "backlog",
-        "links": [
-          {
-            "title": "Build contract IDE-04",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/build/ideation/ide-04.md"
-          },
-          {
-            "title": "Relevant architecture/data slice",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/design/ideation-data/epics.md"
-          },
-          {
-            "title": "Business requirement slice",
-            "kind": "reference",
-            "in": "wiki",
-            "at": "docs/business-requirements/ideation/epics.md"
+            "at": "docs/architecture/design/ideation-data/dependencies.md"
           },
           {
             "title": "Design system",
@@ -173,57 +56,15 @@
       "release_policy": "human-approved; after dependencies complete"
     },
     {
-      "planning_key": "IDE-05",
-      "depends_on_planning_keys": [
-        "IDE-03"
-      ],
-      "epic_key": "Ideation Mode",
-      "desired_rank": 5,
-      "payload": {
-        "title": "[IDE-05] Epic CLI and existing backlog grouping",
-        "description": "Extends: shared/board_cli.py\nRead: docs/architecture/build/ideation/ide-05.md\nPlanning key: IDE-05. Add epic list/create/link/unlink/read commands through host API; support explicit project. Document manual classification; no automatic backlog edits.\nDependencies: IDE-03. Test target (proposed): tests/test_ideation_05.py.",
-        "acceptance": "Round trip existing ticket and ungrouped state; JSON output; cross-project denied by host; no live changes without approval. Add focused tests and keep existing regression suite passing.",
-        "type": "task",
-        "work": "build",
-        "grade": "silver",
-        "priority": "urgent",
-        "status": "backlog",
-        "links": [
-          {
-            "title": "Build contract IDE-05",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/build/ideation/ide-05.md"
-          },
-          {
-            "title": "Relevant architecture/data slice",
-            "kind": "design",
-            "in": "wiki",
-            "at": "docs/architecture/design/ideation-data/epics.md"
-          },
-          {
-            "title": "Business requirement slice",
-            "kind": "reference",
-            "in": "wiki",
-            "at": "docs/business-requirements/ideation/epics.md"
-          }
-        ]
-      },
-      "needs": null,
-      "assignee": null,
-      "release_policy": "human-approved; after dependencies complete"
-    },
-    {
       "planning_key": "IDE-06",
       "depends_on_planning_keys": [
-        "IDE-04",
-        "IDE-05"
+        "IDE-01"
       ],
       "epic_key": "Ideation Mode",
       "desired_rank": 6,
       "payload": {
         "title": "[IDE-06] Knowledge graph schema and migrations",
-        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-06.md\nPlanning key: IDE-06. Extend knowledge schema for typed entities/edges, ticket links; add indexes and migration checks. Preserve epic_id.\nDependencies: IDE-04, IDE-05. Test target (proposed): host/board/tests/test_ideation_06.py.",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-06.md\nPlanning key: IDE-06. Extend knowledge schema for typed entities/edges, ticket links; add indexes and migration checks. Preserve epic_id.\nDependencies: IDE-01. Test target (proposed): host/board/tests/test_ideation_06.py.",
         "acceptance": "Typed foreign keys/unique edges; old epic links survive; idempotent migration and restore; no second DB. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
@@ -729,8 +570,8 @@
       "epic_key": "Ideation Mode",
       "desired_rank": 18,
       "payload": {
-        "title": "[IDE-18] Idempotent ticket materialisation and dependency gate [lead]",
-        "description": "Extends: host/board/ideation_release.py, host/board/db.py\nRead: docs/architecture/build/ideation/ide-18.md\nPlanning key: IDE-18. Compose ticket creation transaction, persist epic and pinned manifest, approved operations into Backlog once. Separate release gate with acyclic dependencies; split transactional creation/gate if needed.\nDependencies: IDE-10, IDE-11, IDE-17. Test target (proposed): host/board/tests/test_ideation_18.py.",
+        "title": "[IDE-18] Idempotent ticket materialisation and release [lead]",
+        "description": "Extends: host/board/ideation_release.py, host/board/db.py\nRead: docs/architecture/build/ideation/ide-18.md\nPlanning key: IDE-18. Compose ticket creation transaction, persist epic and pinned manifest, approved operations into Backlog once. Reuse IDE-01 dependency table and claim gate; map proposal-local IDs to actual ticket IDs atomically. No second scheduler.\nDependencies: IDE-10, IDE-11, IDE-17. Test target (proposed): host/board/tests/test_ideation_18.py.",
         "acceptance": "Retry one ticket per op; partial transaction rollback; unapproved or unresolved dependencies cannot dispatch; current queue/grade/QA untouched. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
@@ -989,8 +830,7 @@
     {
       "planning_key": "IDE-24",
       "depends_on_planning_keys": [
-        "IDE-04",
-        "IDE-05",
+        "IDE-01",
         "IDE-14",
         "IDE-15",
         "IDE-18",
@@ -1002,7 +842,7 @@
       "desired_rank": 24,
       "payload": {
         "title": "[IDE-24] End-to-end acceptance and adversarial QA",
-        "description": "Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests\nRead: docs/architecture/build/ideation/ide-24.md\nPlanning key: IDE-24. Independent acceptance: group legacy tickets, draft wiki slices, approve, release, route to existing workers, inspect context and verify progress. Fault injection at Git/DB boundary and stale revisions. Split runner integration tests if needed.\nDependencies: IDE-04, IDE-05, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23. Test target (proposed): host/board/tests/test_ideation_e2e.py.",
+        "description": "Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests\nRead: docs/architecture/build/ideation/ide-24.md\nPlanning key: IDE-24. Independent acceptance: group legacy tickets, draft wiki slices, approve, release, route to existing workers, inspect context and verify progress. Fault injection at Git/DB boundary and stale revisions. Split runner integration tests if needed.\nDependencies: IDE-01, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23. Test target (proposed): host/board/tests/test_ideation_e2e.py.",
         "acceptance": "No silent missing context, duplicate release, unauthorised write, claim regression or misleading completion. make test && make check; report actual live fleet trial separately. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "qa",
