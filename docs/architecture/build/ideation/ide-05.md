@@ -1,11 +1,14 @@
 ---
 title: "IDE-05 — Epic CLI and existing backlog grouping"
 tags: [architecture, build, ideation]
-status: proposed
+status: reference-only
 updated: 2026-12-12
 ---
 
 # IDE-05 — Epic CLI and existing backlog grouping
+
+> Superseded as a standalone ticket by [IDE-01](ide-01.md). Reference for the Gold lead only; do not import or dispatch separately. The combined contract takes precedence.
+
 Extends: shared/board_cli.py
 Read: docs/architecture/build/ideation/ide-05.md
 

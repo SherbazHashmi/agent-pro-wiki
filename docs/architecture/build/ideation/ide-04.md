@@ -1,11 +1,14 @@
 ---
 title: "IDE-04 — Epic selector and filtering on current board"
 tags: [architecture, build, ideation]
-status: proposed
+status: reference-only
 updated: 2026-12-12
 ---
 
 # IDE-04 — Epic selector and filtering on current board
+
+> Superseded as a standalone ticket by [IDE-01](ide-01.md). Reference for the Gold lead only; do not import or dispatch separately. The combined contract takes precedence.
+
 Extends: host/board/static/app.js, host/board/static/epics.js
 Read: docs/architecture/build/ideation/ide-04.md
 

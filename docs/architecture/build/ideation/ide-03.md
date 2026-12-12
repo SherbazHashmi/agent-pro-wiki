@@ -1,11 +1,14 @@
 ---
 title: "IDE-03 — Epic API and permissions [lead]"
 tags: [architecture, build, ideation]
-status: proposed
+status: reference-only
 updated: 2026-12-12
 ---
 
 # IDE-03 — Epic API and permissions [lead]
+
+> Superseded as a standalone ticket by [IDE-01](ide-01.md). Reference for the Gold lead only; do not import or dispatch separately. The combined contract takes precedence.
+
 Extends: host/board/api_v1.py, host/board/server.py, host/board/epic_api.py
 Read: docs/architecture/build/ideation/ide-03.md
 

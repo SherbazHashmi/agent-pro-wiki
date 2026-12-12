@@ -1,11 +1,14 @@
 ---
 title: "IDE-02 — Epic store and direct ticket linking"
 tags: [architecture, build, ideation]
-status: proposed
+status: reference-only
 updated: 2026-12-12
 ---
 
 # IDE-02 — Epic store and direct ticket linking
+
+> Superseded as a standalone ticket by [IDE-01](ide-01.md). Reference for the Gold lead only; do not import or dispatch separately. The combined contract takes precedence.
+
 Extends: host/board/epics.py, host/board/db.py
 Read: docs/architecture/build/ideation/ide-02.md
 
