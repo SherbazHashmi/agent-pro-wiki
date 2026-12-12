@@ -1,11 +1,11 @@
 ---
-title: "IDE-18 — Idempotent ticket materialisation and dependency gate [lead]"
+title: "IDE-18 — Idempotent ticket materialisation and release [lead]"
 tags: [architecture, build, ideation]
 status: proposed
 updated: 2026-12-12
 ---
 
-# IDE-18 — Idempotent ticket materialisation and dependency gate [lead]
+# IDE-18 — Idempotent ticket materialisation and release [lead]
 Extends: host/board/ideation_release.py, host/board/db.py
 Read: docs/architecture/build/ideation/ide-18.md
 
@@ -15,7 +15,7 @@ Read: docs/architecture/build/ideation/ide-18.md
 
 
 ## Contract
-Compose ticket creation transaction, persist epic and pinned manifest, approved operations into Backlog once. Separate release gate with acyclic dependencies; split transactional creation/gate if needed.
+Compose ticket creation transaction, persist epic and pinned manifest, approved operations into Backlog once. Reuse IDE-01 dependency table and claim gate; map proposal-local keys to actual ticket IDs atomically. No second scheduler.
 
 ## Acceptance
 Retry one ticket per op; partial transaction rollback; unapproved or unresolved dependencies cannot dispatch; current queue/grade/QA untouched.

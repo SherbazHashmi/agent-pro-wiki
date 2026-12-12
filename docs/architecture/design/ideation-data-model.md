@@ -17,6 +17,7 @@ Project isolation is the per-project database returned by `project_boards.get(ro
 
 ## Model slices
 - [DM-01 — Epics and existing tickets](ideation-data/epics.md)
+- [DM-01B — Ticket dependencies](ideation-data/dependencies.md)
 - [DM-02 — Knowledge entities and relationships](ideation-data/knowledge.md)
 - [DM-03 — Revisions and ticket context manifest](ideation-data/context.md)
 - [DM-04 — Proposals, approval and release](ideation-data/delivery.md)

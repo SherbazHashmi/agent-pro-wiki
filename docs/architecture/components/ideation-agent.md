@@ -31,4 +31,4 @@ Knowledge plane: current wiki/code repos and host DB. Control plane: determinist
 - [ARCH-IDE-03 — Approval and worker handoff](ideation/handoff.md)
 - [ARCH-IDE-04 — Progress and QA integration](ideation/progress.md)
 
-These pages compose the full architecture. Every build sheet links only its required slices. Humans can navigate the whole document via the index. The first increment is epic-to-ticket linking; then the data model, then app logic. See [delivery backlog](../build/ideation-backlog.md). Existing ticket QA remains; future QA Mode independently exercises product journeys. Do not change human merge/deploy policies.
+These pages compose the full architecture. Every build sheet links only its required slices. Humans can navigate the whole document via the index. The first increment combines epic-to-ticket linking with structured dependencies enforced by the existing host claim gate; then the data model, then app logic. See [delivery backlog](../build/ideation-backlog.md). Existing ticket QA remains; future QA Mode independently exercises product journeys. Do not change human merge/deploy policies.

@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests
 Read: docs/architecture/build/ideation/ide-24.md
 
-**Work:** qa; **minimum grade:** gold; **priority:** high; **depends:** IDE-04, IDE-05, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23.
+**Work:** qa; **minimum grade:** gold; **priority:** high; **depends:** IDE-01, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23.
 **Requirement:** [slice](../../../business-requirements/ideation/progress.md).
 **Architecture / data:** [slice](../../components/ideation/progress.md).
 

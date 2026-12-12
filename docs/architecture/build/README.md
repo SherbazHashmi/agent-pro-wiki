@@ -28,7 +28,7 @@ with only approvals from them.
 Built: [[agents-at-work]] (how agents do tickets, and how you see them) · [[queue]] (one agent, many projects)
 
 ## Ideation Mode (proposed)
-- [Delivery backlog](ideation-backlog.md) — epic linking first, then host data model, app logic and MCP.
+- [Delivery backlog](ideation-backlog.md) — epic linking and structured dependencies first, then host data model, app logic and MCP.
 - [Draft ticket payloads](ideation-tickets.json) — Claude Code import after review; not live tickets.
 
 ## Rules for tickets built by the local agent
