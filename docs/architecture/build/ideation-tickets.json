@@ -14,7 +14,7 @@
         "description": "Extends: host/board/db.py, host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-01.md\nPlanning key: IDE-01. Implement additive knowledge_items/knowledge_events and nullable indexed tickets.epic_id after legacy migration; separate schema module and minimal Board hook. No UI/API.\nDependencies: none. Test target (proposed): host/board/tests/test_ideation_01.py.",
         "acceptance": "Fresh/legacy/populated DB; idempotent restart; foreign keys valid; existing ticket values and claims unchanged. Add focused tests and keep existing regression suite passing.",
         "type": "task",
-        "work": "architecture",
+        "work": "build",
         "grade": "gold",
         "priority": "urgent",
         "status": "backlog",
@@ -56,7 +56,7 @@
         "acceptance": "Many tickets per epic; null ungrouped; invalid/archived target denied; claims unchanged; events same transaction; archive preserves links. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
-        "grade": "silver",
+        "grade": "gold",
         "priority": "urgent",
         "status": "backlog",
         "links": [
@@ -216,16 +216,17 @@
     {
       "planning_key": "IDE-06",
       "depends_on_planning_keys": [
-        "IDE-02"
+        "IDE-04",
+        "IDE-05"
       ],
       "epic_key": "Ideation Mode",
       "desired_rank": 6,
       "payload": {
         "title": "[IDE-06] Knowledge graph schema and migrations",
-        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-06.md\nPlanning key: IDE-06. Extend knowledge schema for typed entities/edges, ticket links; add indexes and migration checks. Preserve epic_id.\nDependencies: IDE-02. Test target (proposed): host/board/tests/test_ideation_06.py.",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-06.md\nPlanning key: IDE-06. Extend knowledge schema for typed entities/edges, ticket links; add indexes and migration checks. Preserve epic_id.\nDependencies: IDE-04, IDE-05. Test target (proposed): host/board/tests/test_ideation_06.py.",
         "acceptance": "Typed foreign keys/unique edges; old epic links survive; idempotent migration and restore; no second DB. Add focused tests and keep existing regression suite passing.",
         "type": "task",
-        "work": "architecture",
+        "work": "build",
         "grade": "gold",
         "priority": "high",
         "status": "backlog",
@@ -257,13 +258,14 @@
     {
       "planning_key": "IDE-07",
       "depends_on_planning_keys": [
-        "IDE-06"
+        "IDE-06",
+        "IDE-12"
       ],
       "epic_key": "Ideation Mode",
       "desired_rank": 7,
       "payload": {
         "title": "[IDE-07] Typed knowledge graph service",
-        "description": "Extends: host/board/knowledge_store.py\nRead: docs/architecture/build/ideation/ide-07.md\nPlanning key: IDE-07. Implement project-local typed CRUD and trace queries, approved vs draft boundary, archive and reverse lookup.\nDependencies: IDE-06. Test target (proposed): host/board/tests/test_ideation_07.py.",
+        "description": "Extends: host/board/knowledge_store.py\nRead: docs/architecture/build/ideation/ide-07.md\nPlanning key: IDE-07. Implement project-local typed CRUD and trace queries, approved vs draft boundary, archive and reverse lookup.\nDependencies: IDE-06, IDE-12. Test target (proposed): host/board/tests/test_ideation_07.py.",
         "acceptance": "Reject bad edge type, cycles, primary epic contradiction and cross-project access; deduplicate reverse reads; no raw wiki body. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
@@ -423,14 +425,13 @@
     {
       "planning_key": "IDE-11",
       "depends_on_planning_keys": [
-        "IDE-07",
         "IDE-08"
       ],
       "epic_key": "Ideation Mode",
       "desired_rank": 11,
       "payload": {
         "title": "[IDE-11] Proposal and approval schema",
-        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-11.md\nPlanning key: IDE-11. Add proposal/operation/release/dependency tables; immutable submitted manifest, optimistic versions, idempotency and audit constraints.\nDependencies: IDE-07, IDE-08. Test target (proposed): host/board/tests/test_ideation_11.py.",
+        "description": "Extends: host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-11.md\nPlanning key: IDE-11. Add proposal/operation/release/dependency tables; immutable submitted manifest, optimistic versions, idempotency and audit constraints.\nDependencies: IDE-08. Test target (proposed): host/board/tests/test_ideation_11.py.",
         "acceptance": "Fresh/populated/repeated migration; unique operation keys; FK and invalid state tests; no code dispatch. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
@@ -465,14 +466,13 @@
     {
       "planning_key": "IDE-12",
       "depends_on_planning_keys": [
-        "IDE-07",
-        "IDE-08"
+        "IDE-11"
       ],
       "epic_key": "Ideation Mode",
       "desired_rank": 12,
       "payload": {
         "title": "[IDE-12] Evidence schema and store",
-        "description": "Extends: host/board/verification_store.py, host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-12.md\nPlanning key: IDE-12. Add evidence migration in a small prerequisite if needed; append/query revision-bound verification; validate target/test and code baseline.\nDependencies: IDE-07, IDE-08. Test target (proposed): host/board/tests/test_ideation_12.py.",
+        "description": "Extends: host/board/verification_store.py, host/board/knowledge_schema.py\nRead: docs/architecture/build/ideation/ide-12.md\nPlanning key: IDE-12. Add evidence migration in a small prerequisite if needed; append/query revision-bound verification; validate target/test and code baseline.\nDependencies: IDE-11. Test target (proposed): host/board/tests/test_ideation_12.py.",
         "acceptance": "Invalid revision denied; append-only; latest relevant evidence retrievable; missing/stale distinguishable. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
@@ -560,7 +560,7 @@
         "acceptance": "All applicable entries visible even if not loaded; pinned link opens selected content; legacy ticket graceful; mobile/desktop and JSON output. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "build",
-        "grade": "silver",
+        "grade": "gold",
         "priority": "high",
         "status": "backlog",
         "links": [
@@ -1002,7 +1002,7 @@
       "desired_rank": 24,
       "payload": {
         "title": "[IDE-24] End-to-end acceptance and adversarial QA",
-        "description": "Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests\nRead: docs/architecture/build/ideation/ide-24.md\nPlanning key: IDE-24. Independent acceptance: group legacy tickets, draft wiki slices, approve, release, route to existing workers, inspect context and verify progress. Fault injection at Git/DB boundary and stale revisions. Split runner integration tests if needed.\nDependencies: IDE-04, IDE-05, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23. Test target (proposed): host/board/tests/test_ideation_24.py.",
+        "description": "Extends: host/board/tests/test_ideation_e2e.py, runner/agent/tests\nRead: docs/architecture/build/ideation/ide-24.md\nPlanning key: IDE-24. Independent acceptance: group legacy tickets, draft wiki slices, approve, release, route to existing workers, inspect context and verify progress. Fault injection at Git/DB boundary and stale revisions. Split runner integration tests if needed.\nDependencies: IDE-04, IDE-05, IDE-14, IDE-15, IDE-18, IDE-20, IDE-21, IDE-23. Test target (proposed): host/board/tests/test_ideation_e2e.py.",
         "acceptance": "No silent missing context, duplicate release, unauthorised write, claim regression or misleading completion. make test && make check; report actual live fleet trial separately. Add focused tests and keep existing regression suite passing.",
         "type": "task",
         "work": "qa",

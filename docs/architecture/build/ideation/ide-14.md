@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/static/app.js, host/board/static/ticket-context.js, shared/board_cli.py
 Read: docs/architecture/build/ideation/ide-14.md
 
-**Work:** build; **minimum grade:** silver; **priority:** high; **depends:** IDE-13.
+**Work:** build; **minimum grade:** gold; **priority:** high; **depends:** IDE-13.
 **Requirement:** [slice](../../../business-requirements/ideation/context.md).
 **Architecture / data:** [slice](../../components/ideation/context.md).
 **UI:** [design system](../../design/design-system.md).

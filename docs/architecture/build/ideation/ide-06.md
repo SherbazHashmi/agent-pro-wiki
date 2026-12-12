@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/knowledge_schema.py
 Read: docs/architecture/build/ideation/ide-06.md
 
-**Work:** architecture; **minimum grade:** gold; **priority:** high; **depends:** IDE-02.
+**Work:** build; **minimum grade:** gold; **priority:** high; **depends:** IDE-04, IDE-05.
 **Requirement:** [slice](../../../business-requirements/ideation/traceability.md).
 **Architecture / data:** [slice](../../design/ideation-data/knowledge.md).
 

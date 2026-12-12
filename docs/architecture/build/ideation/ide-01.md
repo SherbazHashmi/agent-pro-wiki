@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/db.py, host/board/knowledge_schema.py
 Read: docs/architecture/build/ideation/ide-01.md
 
-**Work:** architecture; **minimum grade:** gold; **priority:** urgent; **depends:** none.
+**Work:** build; **minimum grade:** gold; **priority:** urgent; **depends:** none.
 **Requirement:** [slice](../../../business-requirements/ideation/epics.md).
 **Architecture / data:** [slice](../../design/ideation-data/epics.md).
 

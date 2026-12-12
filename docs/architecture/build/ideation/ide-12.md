@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/verification_store.py, host/board/knowledge_schema.py
 Read: docs/architecture/build/ideation/ide-12.md
 
-**Work:** build; **minimum grade:** silver; **priority:** high; **depends:** IDE-07, IDE-08.
+**Work:** build; **minimum grade:** silver; **priority:** high; **depends:** IDE-11.
 **Requirement:** [slice](../../../business-requirements/ideation/progress.md).
 **Architecture / data:** [slice](../../design/ideation-data/evidence.md).
 

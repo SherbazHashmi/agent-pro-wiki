@@ -1,5 +1,6 @@
 ---
 title: "Ideation agent"
+aliases: [Ideation Mode, Ideation]
 tags: [architecture, component, ideation]
 status: proposed
 updated: 2026-12-12

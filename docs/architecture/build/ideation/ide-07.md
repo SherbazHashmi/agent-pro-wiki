@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/knowledge_store.py
 Read: docs/architecture/build/ideation/ide-07.md
 
-**Work:** build; **minimum grade:** silver; **priority:** high; **depends:** IDE-06.
+**Work:** build; **minimum grade:** silver; **priority:** high; **depends:** IDE-06, IDE-12.
 **Requirement:** [slice](../../../business-requirements/ideation/traceability.md).
 **Architecture / data:** [slice](../../design/ideation-data/knowledge.md).
 

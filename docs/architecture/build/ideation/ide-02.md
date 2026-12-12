@@ -9,7 +9,7 @@ updated: 2026-12-12
 Extends: host/board/epics.py, host/board/db.py
 Read: docs/architecture/build/ideation/ide-02.md
 
-**Work:** build; **minimum grade:** silver; **priority:** urgent; **depends:** IDE-01.
+**Work:** build; **minimum grade:** gold; **priority:** urgent; **depends:** IDE-01.
 **Requirement:** [slice](../../../business-requirements/ideation/epics.md).
 **Architecture / data:** [slice](../../design/ideation-data/epics.md).
 
